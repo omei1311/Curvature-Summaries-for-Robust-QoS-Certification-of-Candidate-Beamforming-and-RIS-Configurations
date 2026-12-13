@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Per-user state, structural assumptions, and query work after state
+construction. Common curvature scalars are $p,a,I_0,\beta_0,H,\kappa$.
+$J_{\rm CM}$ and $N_\theta$ denote multiplier nodes and angular cells, and
+$I_{\rm TR}$ counts secular iterations in subspace dimension
+$k=\min(n,m+1)$ (with per-station user count $K=k/L$ for TR-Block). The
+$O(J_{\rm CM})$ entries cover the \texttt{binary64} query path including its
+forward-error tagging checks; a triggered $\mathbb Q(\mathrm{i})$ fallback
+recomputes the gate exactly and is not covered by this count.}
+\label{tab:rule-map}
+\begin{tabularx}{\textwidth}{@{}l Y Y c@{}}
+\toprule
+Rule & Per-user state & Certificate or decomposition basis & Query work\\
+\midrule
+Zero moment & Common curvature scalars & Shifted isotropic quadratic bound & $O(1)$\\
+CM1 & Common scalars, $M_1,\ell_0$ (plus $\mathbb Q(\mathrm{i})$ tag) & Two-node Gauss--Lobatto resolvent bound & $O(J_{\rm CM})$\\
+CM2 & Common scalars, $M_1,M_2,\ell_0$ (plus $\mathbb Q(\mathrm{i})$ tag) & Two-node left Gauss--Radau resolvent bound & $O(J_{\rm CM})$\\
+$Q_G$ (absolute radius) & Six target-free gains $s$ & Three-gain subspace envelope & $O(N_\theta)$\\
+GK-D & $s,H,\kappa$ & Envelope, quadratic, and directional cell bounds & $O(N_\theta)$\\
+TR / TR-Fast / TR-Shared & Compressed $k$-eigenpair cache and $H$ & Per-user or candidate-shared thin QR + $k\times k$ eigensolve & $O(k I_{\rm TR})$\\
+TR-Block (cellular $B$) & Merged $k$-eigenpair cache and $H$ & Per-station $M\times K$ QR, shared interference spectra, $K\times K$ eigensolve & $O(k I_{\rm TR})$\\
+\bottomrule
+\end{tabularx}
+\end{table*}

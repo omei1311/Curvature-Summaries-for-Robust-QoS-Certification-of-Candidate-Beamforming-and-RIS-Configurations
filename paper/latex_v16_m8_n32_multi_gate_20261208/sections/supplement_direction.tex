@@ -1,0 +1,118 @@
+\section{Angular cell discretization and positive-prefix endpoints}
+\label{app:direction-aware-proof}
+Write $T=C^H$ and $M=T^HT$. Using $M^2\preceq\beta_0^2M$ and
+$v^HMv=\alpha^2$ gives $\|PMv\|^2=v^HM^2v-\alpha^4\le\alpha^2\delta^2$.
+Writing $\hat h=h_\parallel v+u$ ($u=P\hat h$, $\|u\|=U_H$) expresses
+$v^Hg$ both as $(p-\gamma\alpha^2)h_\parallel-\gamma v^HMu$ and as
+$ph_\parallel-\gamma(Tv)^HT\hat h$; applying triangle inequalities together
+with $|v^Hg|\le\kappa$ yields the interval $[\eta_L,\eta_U]$ in Main-text
+Eq.~\eqref{M-eq:directional-gradient-interval}. In Main-text
+Eq.~\eqref{M-eq:directional-penalty}, concavity maximizes the linear
+form over $[\eta_L,\eta_U]$ by clipping $\kappa x/\sqrt{x^2+y^2}$ to
+$[\eta_L,\eta_U]$ when $x^2+y^2>0$ and $\kappa>0$ ($D=0$ otherwise).
+
+\subsection{Cell bounds and binary64 guard}
+Parameterize $(x,y)=t(\sin\theta,\cos\theta)$ for $0\le t\le r$ across
+$N_\theta$ angular cells on $[0,\pi/2]$. On cell $j$ with left endpoint
+$\theta_{\ell j}$, right endpoint $\theta_{u j}$, midpoint $\theta_{mj}$,
+and width $\Delta\theta_j$, let $R_m$ and $D_m$ be the unit-radius
+midpoint evaluations. Lipschitz constants $\alpha+\beta$ for $R$ and
+$\kappa$ for $D$, together with unit-arc caps $\beta_0$ and $\kappa$,
+give
+\begin{equation}
+\begin{aligned}
+ R_{Uj}&=\min\{\beta_0,R_m+(\alpha+\beta)\Delta\theta_j/2\},\\
+ D_{Uj}&=\min\{\kappa,D_m+\kappa\Delta\theta_j/2\},\\
+ A_{Lj}&=p\sin^2\theta_{\ell j}-\gamma R_{Uj}^2.
+\end{aligned}
+\label{eq:directional-cells}
+\end{equation}
+Minimizing $A_{Lj}t^2-2D_{Uj}t$ on $[0,r]$ attains its minimum at
+$t_j^*=\clip(D_{Uj}/A_{Lj},0,r)$ when $A_{Lj}>0$ and at $t_j^*=r$ when
+$A_{Lj}\le0$, yielding
+\begin{equation}
+ L_{\mathrm{dir},N_\theta}[R](r)=c_q+
+ \min_{1\le j\le N_\theta}\bigl\{A_{Lj}(t_j^*)^2-2D_{Uj}t_j^*\bigr\}.
+ \label{eq:directional-cell-value}
+\end{equation}
+Similarly, with $x_{\rm lo}=r\sin\theta_{\ell j}$ and
+$x_{\rm hi}=r\sin\theta_{u j}$, minimizing
+$p\dist(a,[x_{\rm lo},x_{\rm hi}])^2-\gamma(I_0+rR_{Uj})^2-\gamma\sigma^2$
+over cells defines $Q_{G,\mathrm{cell}}(r)$ (and
+$Q_{\mathrm{sep},\mathrm{cell}}(r)$ when $R$ is replaced by
+$R_{\mathrm{sep}}$).
+
+\begin{proposition}[Direction-aware safety]
+\label{prop:direction-aware-safety}
+On any fixed angular partition, $L_{\mathrm{quad}}\le
+L_{\mathrm{dir},N_\theta}[R]\le L_{\mathrm{dir}}[R]\le q^*$, and at a
+common partition $L_{\mathrm{dir},N_\theta}[R]\ge
+L_{\mathrm{dir},N_\theta}[R_{\mathrm{sep}}]$.
+\end{proposition}
+\begin{proof}
+Eq.~\eqref{eq:directional-cells} bounds $R$ and $D$ from above on each
+cell, giving $L_{\mathrm{dir},N_\theta}[R]\le L_{\mathrm{dir}}[R]\le q^*$.
+Since $A_{Lj}\ge-\gamma\beta_0^2$ and $D_{Uj}\le\kappa$, each cell
+minimum is at least $-2r\kappa-\gamma\beta_0^2r^2$, giving
+$L_{\mathrm{quad}}$. Finally, $R\le R_{\mathrm{sep}}$ yields smaller
+$R_{Uj}$ and larger cell minima.
+\end{proof}
+
+In binary64 arithmetic, the 1024-cell implementation subtracts the summary
+margin guard $64\varepsilon\max\{1,|c_q|,2r(pa+\gamma\beta_0 I_0),
+r^2(p+\gamma\beta_0^2)\}$ once before comparing with $\tau_s(r)$
+(falling back to $[0,\kappa]$ if rounding yields
+$0<\eta_L-\eta_U\le10^{-9}\max\{1,\kappa\}$). In exact arithmetic,
+coarse-to-fine refinement over $64,128,256,512,1024$ nested cells
+preserves the 1024-cell decision predicate. The timed comparator uses the
+fixed 1024-cell partition. On the 100 primary pools at $\gamma=1$,
+replacing $R_{\mathrm{sep}}$ in SQ-D with $R$ in GK-D raises the mean
+pool-best grid radius from $0.34050$ to $0.34370$, a paired increment of
+$0.00320$ [$0.00255$, $0.00385$].
+
+\paragraph{A strict decision example.}
+Take $\gamma=1$, $\sigma^2=0.001$, $b=e_1/\sqrt2$, $\hat h=e_1-e_2/2$,
+and $C^H$ with first row $(1,1,0,0,0)$ and two zero rows. At $r=0.185$ we
+have $p=1/2$, $a=1$, $I_0=1/2$, $H=\sqrt5/2$, $\kappa=1/2$, and
+$c_q=0.249$. The gains are $\alpha=\beta=1$ and $\beta_0=\sqrt2$.
+Main-text Eqs.~\eqref{M-eq:directional-gradient-interval} and
+\eqref{M-eq:directional-penalty} give $D(x,y)=\sqrt{x^2+y^2}/2$. The two
+envelopes are $R=x+y$ and $R_{\mathrm{W}}=\sqrt{2(x^2+y^2)}$ for $x<y$,
+with $R_{\mathrm{W}}=R$ elsewhere.
+
+For $R_{\mathrm{W}}$, the spectral cap and the feasible point $(x,y)=(0,r)$
+give $L_{\mathrm{dir}}[R_{\mathrm{W}}]=L_{\mathrm{quad}}=0.249-r-2r^2
+=-0.00445$. Evaluating Main-text Eq.~\eqref{M-eq:QG} at $x=r$ gives
+$Q_G<-0.13$, so the joint Weber variant fails. For $R$, the inequality
+$\tfrac12x^2-(x+y)^2\ge -1.8(x^2+y^2)$ follows from the positive definite
+quadratic form $1.3x^2-2xy+0.8y^2$. This yields
+$L_{\mathrm{dir}}[R]\ge 0.249-r-1.8r^2=0.002395$. On the 1024 equal cells
+of width $h=\pi/2048$, the unit-radius $D$ is constant and $R\le\sqrt2$.
+The unit-radius Lipschitz constants $1$ for $\sin^2\theta$ and $2$ for $R$
+give a cell discretization loss of at most
+$r^2(1/2+4\sqrt2)h<0.000324$ in the directional bound. Thus the cell
+certificate still exceeds $0.00207$ before the guard, and passes the
+common threshold $10^{-8}$ after subtracting the margin guard. The
+example uses the same scalar and quadratic terms in both variants.
+
+\subsection{Positive-prefix endpoints}
+\begin{proposition}[Positive-prefix endpoints]
+\label{prop:prefix-endpoint}
+Fix a physical instance and a radius-independent angular partition.
+Evaluate GK, SQ, SQ-D, or GK-D in real arithmetic, subtracting one
+nonnegative nondecreasing guard and testing against the positive
+nondecreasing threshold~\eqref{M-eq:summary-threshold}. On
+$\rho_i=i\Delta\rho$ ($0\le i<N_\rho$), passing indices are empty or form
+a prefix $\{0,\ldots,k_M\}$, enabling exact endpoint recovery in at most
+$1+\lceil\log_2 N_\rho\rceil$ radius evaluations.
+\end{proposition}
+\begin{proof}
+For $r<a$, each spectral cell margin is nonincreasing in $r$ because
+$\dist(a,[x_{\rm lo},x_{\rm hi}])=a-r\sin\theta_{u j}$ decreases while
+$rR_{Uj}$ increases; each directional cell minimizes a fixed quadratic
+over expanding $[0,r]$, and $L_{\mathrm{quad}}(r)$ is nonincreasing. At
+$r\ge a$, $e=-(v^H\hat h)v$ yields $q^*(r)\le0$, so safety and
+$\tau_s(r)>0$ force failure. Subtracting a nondecreasing guard and
+comparing against a nondecreasing positive threshold preserves the
+prefix property.
+\end{proof}

@@ -1,0 +1,139 @@
+{
+  "base": {
+    "gamma": 2.0,
+    "rho": 0.15,
+    "users": 4800,
+    "TR_certified_users": 3557,
+    "binding_shift_count": 0,
+    "binding_shift_in_TR_certified_users": 0,
+    "lost_certified_users_from_shift_only": 0,
+    "loss_all_users": {
+      "shift_loss": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "moment_loss": {
+        "mean": 0.000646028783729161,
+        "p95": 0.0017547352733131274,
+        "max": 0.005412329121552872
+      },
+      "node_loss": {
+        "mean": 4.420389888863806e-06,
+        "p95": 1.5354732663760972e-05,
+        "max": 5.389923452936429e-05
+      }
+    },
+    "loss_TR_certified_users": {
+      "shift_loss": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "moment_loss": {
+        "mean": 0.0006654080253520574,
+        "p95": 0.00177532196099307,
+        "max": 0.005412329121552872
+      },
+      "node_loss": {
+        "mean": 5.28299276064648e-06,
+        "p95": 1.6740107400181612e-05,
+        "max": 5.389923452936429e-05
+      }
+    }
+  },
+  "M16_K3_N64": {
+    "gamma": 2.0,
+    "rho": 0.2,
+    "users": 3456,
+    "TR_certified_users": 2030,
+    "binding_shift_count": 0,
+    "binding_shift_in_TR_certified_users": 0,
+    "lost_certified_users_from_shift_only": 0,
+    "loss_all_users": {
+      "shift_loss": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "moment_loss": {
+        "mean": 0.0018491176360373634,
+        "p95": 0.0039851352965038864,
+        "max": 0.009359338555725016
+      },
+      "node_loss": {
+        "mean": 3.7010771337173623e-06,
+        "p95": 1.2038727589105958e-05,
+        "max": 2.5397885576650125e-05
+      }
+    },
+    "loss_TR_certified_users": {
+      "shift_loss": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "moment_loss": {
+        "mean": 0.0019793235225748704,
+        "p95": 0.0042602933095364955,
+        "max": 0.009359338555725016
+      },
+      "node_loss": {
+        "mean": 4.733229484344532e-06,
+        "p95": 1.4067878544380544e-05,
+        "max": 2.5397885576650125e-05
+      }
+    }
+  },
+  "M32_K4_N128": {
+    "gamma": 2.0,
+    "rho": 0.2,
+    "users": 4608,
+    "TR_certified_users": 3433,
+    "binding_shift_count": 0,
+    "binding_shift_in_TR_certified_users": 0,
+    "lost_certified_users_from_shift_only": 0,
+    "loss_all_users": {
+      "shift_loss": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "moment_loss": {
+        "mean": 0.0016845807768550425,
+        "p95": 0.00326188495113265,
+        "max": 0.005254594721438743
+      },
+      "node_loss": {
+        "mean": 3.2724585349523574e-06,
+        "p95": 9.588837872814838e-06,
+        "max": 1.793273529671069e-05
+      }
+    },
+    "loss_TR_certified_users": {
+      "shift_loss": {
+        "mean": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "moment_loss": {
+        "mean": 0.001734931435591784,
+        "p95": 0.0032941103610740373,
+        "max": 0.005254594721438743
+      },
+      "node_loss": {
+        "mean": 3.663187574691804e-06,
+        "p95": 1.0206378974209062e-05,
+        "max": 1.793273529671069e-05
+      }
+    }
+  },
+  "strict_shift_example": {
+    "exact": -0.16666666666666663,
+    "restricted": -0.5,
+    "moment_continuous": -0.5000000000000002,
+    "moment_grid": -0.500000715255851,
+    "shift_loss": 0.33333333333333337
+  },
+  "code_sha256": "67737a20df93246bdc4c388dc7b4fe27e53a5b81ecdf2dd57bd548c7bec65a30"
+}

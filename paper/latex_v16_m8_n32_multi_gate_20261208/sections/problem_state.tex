@@ -1,0 +1,123 @@
+\section{Problem formulation and certification state}
+\label{sec:model}
+\subsection{Fixed-configuration robust QoS}
+For each user of a candidate configuration, let $b\in\C^n$ be its nonzero
+desired beam, $C\in\C^{n\times m}$ its interfering-beam matrix, and
+$\hat h\in\C^n$ its nominal channel. For estimation error $\|e\|\le r$, a
+signal-to-interference-plus-noise ratio (SINR) target $\gamma>0$, and noise
+power $\sigma^2\ge0$, define
+\begin{equation}
+\begin{aligned}
+q^*(r)=\min_{\|e\|\le r}\bigl\{&|b^H(\hat h+e)|^2\\
+ &-\gamma\|C^H(\hat h+e)\|^2-\gamma\sigma^2\bigr\}.
+\end{aligned}
+\label{eq:robust-margin}
+\end{equation}
+Worst-case QoS feasibility requires $q^*(r)\ge0$ for every co-scheduled user,
+including interference-limited regimes with $\sigma^2=0$. Write $v=b/\|b\|$
+and define the nominal summaries
+\begin{equation}
+\begin{aligned}
+p&=\|b\|^2, &a&=|v^H\hat h|,\\
+I_0&=\|C^H\hat h\|, &\beta_0&=\|C\|_2 .
+\end{aligned}
+\label{eq:nominal-summaries}
+\end{equation}
+Let $A=bb^H-\gamma CC^H$, $g=A\hat h$, and
+$c_q=pa^2-\gamma I_0^2-\gamma\sigma^2$. Expanding~\eqref{eq:robust-margin}
+around $\hat h$ gives the quadratic trust-region objective
+\begin{equation}
+ c_q+2\operatorname{Re}(e^Hg)+e^HAe ,
+\label{eq:quadratic-margin}
+\end{equation}
+with linear-term coupling norm $\kappa=\|g\|$.
+
+\subsection{Certification queries}
+A radius request is supplied either in absolute units $r$ or as a relative
+budget $\rho$ with $r=\rho H$ for $H=\|\hat h\|>0$. Every rule is tested
+against the common scale-normalized threshold
+\begin{equation}
+\begin{aligned}
+\tau_s(r)=10^{-8}\max\bigl\{&1,pa^2+\gamma I_0^2+\gamma\sigma^2,\\
+ &2r(pa+\gamma\beta_0 I_0),r^2(p+\gamma\beta_0^2)\bigr\}.
+\end{aligned}
+\label{eq:summary-threshold}
+\end{equation}
+In a fixed-radius first-return query, the controller traverses candidates in
+priority order and returns the first candidate whose certified lower margin
+exceeds $\tau_s(r)$ for all served users. On a discretized relative-radius
+grid, each rule also defines a candidate's largest jointly certified grid
+radius $\rho_{M,c}$, inducing the pool-level selector
+\begin{equation}
+ R_M=\max_{c\in\mathcal K}\rho_{M,c},\qquad
+ c_M\in\argmax_{c\in\mathcal K}\rho_{M,c},
+\label{eq:pool-selection}
+\end{equation}
+with candidate index breaking ties and an empty acceptance set when no
+candidate passes at $\rho=0$. Because nested error balls are monotone and
+$\tau_s(r)$ is nondecreasing, a certificate at radius $r$ covers all smaller
+radii when state parameters are held fixed. Candidate selection uses each
+rule's own $\rho_{M,c}$, and selection quality is evaluated by the chosen
+candidate's full-geometry reference radius.
+
+\subsection{State construction and reuse}
+Each user's certification task depends on $(\hat h,b,C,\gamma,\sigma^2)$.
+When a pool is queried across multiple radii at a fixed $(\gamma,\sigma^2)$,
+any prebuilt scalar descriptor or compressed spectral cache serves subsequent
+radius queries directly without matrix refactorization. Changing $\gamma$
+updates $A$, $g$, and the curvature moments while preserving target-free
+quantities such as $H$ and $\beta_0$; updating the channel estimate or beam
+codeword refreshes the affected states.
+
+In a cold first-return query, channel and beam arrays reside in memory and
+certification states are constructed lazily only for candidates and users
+reached before termination. A warm query operates on prebuilt states.
+Constructing and evaluating states across all candidates and users defines an
+equal-workload benchmark that separates state-build cost from per-gate query
+evaluation.
+
+\subsection{Effective-channel error-ball calibration}
+\label{sec:error-calibration}
+Pilot-estimation studies characterize cascaded RIS estimation errors under
+phase quantization \citep{Li2024QuantizedChannelEst} and spatial correlation
+with electromagnetic interference \citep{Long2024SpatiallyCorrelatedRIS}.
+For a fixed RIS phase vector $\theta\in\C^N$ with unit-modulus entries, write
+the effective link from station $j$ to user $u$ as
+$h_{j,u}=\chi_{j,u}(d_{j,u}+T_{j,u}^H\theta)$, where $d_{j,u}$ is the direct
+link, $T_{j,u}$ is the cascaded channel matrix \citep{Zhou2020Cascaded}, and
+$\chi_{j,u}$ is the path-loss factor. Bounded direct and cascaded errors
+$\|\Delta d_{j,u}\|\le d_{j,u}^{\max}$ and
+$\|\Delta T_{j,u}\|_F\le t_{j,u}^{\max}$ imply
+\begin{equation}
+ \|e_{j,u}\|\le |\chi_{j,u}|
+   \bigl(d_{j,u}^{\max}+\sqrt N\,t_{j,u}^{\max}\bigr),
+ \label{eq:cascaded-radius}
+\end{equation}
+whose root sum of squares across stations bounds the stacked user error
+$\|e_u\|$.
+
+Under linear pilot observation $y=Sh+w$ with full-column-rank $S$ and
+$w\sim\mathcal{CN}(0,\sigma_w^2I)$, the least-squares error
+$e=-(S^HS)^{-1}S^Hw$ has covariance $\Sigma_e=\sigma_w^2(S^HS)^{-1}$. An
+ellipsoidal region $e^H\Sigma_e^{-1}e\le\tau_\epsilon$ maps directly
+to~\eqref{eq:robust-margin} at radius $\sqrt{\tau_\epsilon}$ via whitening
+$(\tilde b,\tilde C,\tilde{\hat h})=(\Sigma_e^{1/2}b,\Sigma_e^{1/2}C,
+\Sigma_e^{-1/2}\hat h)$. Without whitening, $e=\Sigma_e^{1/2}z$ satisfies
+$\|e\|^2\le\lambda_{\max}(\Sigma_e)\|z\|^2$ with
+$\|z\|^2\sim\mathrm{Gamma}(n,1)$, giving the conservative spherical radius
+\begin{equation}
+ r_\epsilon=\sqrt{\lambda_{\max}(\Sigma_e)
+ F^{-1}_{\mathrm{Gamma}(n,1)}(1-\epsilon)},
+ \label{eq:estimator-radius}
+\end{equation}
+which achieves $(1-\epsilon)$ coverage with equality when $\Sigma_e$ is
+isotropic and defines relative radius $\rho_\epsilon=r_\epsilon/\|\hat h\|$.
+For a given candidate catalog and pilot design for which these tail bounds
+hold, assigning each of the $PU$ candidate--user pairs a tail probability
+of $\epsilon/(PU)$ guarantees simultaneous coverage at least $1-\epsilon$
+by the union bound, including after candidate selection. For orthogonal
+pilots with $S^HS=E_pI$, $n=16$, and $\sigma_w^2/E_p=0.0025$ over $PU=48$
+candidate--user pairs at $95\%$ simultaneous coverage,
+$F^{-1}_{\mathrm{Gamma}(16,1)}(1-0.05/48)=31.16857$ gives
+$r_\epsilon\approx0.27914$. Sweeping deterministic radii $\rho$ compares
+certificate tightness uniformly across operating regimes.

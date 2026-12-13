@@ -1,0 +1,149 @@
+\section{Matched moment and timing controls}
+\label{sup:matched-controls}
+The base-network comparisons use the 100 primary pools (seeds
+8301--8400) at $\gamma=1$ and the same seeds at $\gamma=0.5$.
+Main-text Figs.~\ref{M-fig:moment-control} and~\ref{M-fig:matched-workload}
+show the $\gamma=1$ results. Main-text
+Fig.~\ref{M-fig:curvature-deadline} and Table~\ref{M-tab:moment-timing}
+report the $\gamma=1$ cold first-return timing and the disjoint
+confirmation cohort.
+
+\subsection{Shared multiplier nodes and the 33-node rule}
+\label{sub:moment-grid-check}
+For $G=g^Hg>0$, the 384 ratios $d/\sqrt G$ combine 129 logarithmically
+spaced points on $[2^{-20},1]$ and 256 linearly spaced points on
+$[1/256,1]$, with a common endpoint removed. All four arms use the same
+nominal margin, $\ell_0$, guard, and threshold $\tau_s$.
+At $\gamma=0.5$, the paired mean pool-best radius gains from adding the
+first and second moments are $0.16035$ [$0.15630$, $0.16430$] and
+$0.01700$ [$0.01480$, $0.01930$], respectively. Same-shift spectral
+evaluation adds a further $0.00320$ [$0.00255$, $0.00390$].
+Table~\ref{tab:moment-secondary} gives the underlying radii and
+fixed-gate coverage.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Matched moment orders at $\gamma=0.5$. The radius is the
+mean of the 100 pool-best grid radii. Counts at $\rho=0.30$ are
+out of 1,200 candidates and 100 pools.}
+\label{tab:moment-secondary}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Information & Radius & Candidates & Pools \\
+\midrule
+Zero moments & 0.35180 & 782 & 100 \\
+One moment & 0.51215 & 1,128 & 100 \\
+Two moments & 0.52915 & 1,135 & 100 \\
+Same-shift spectrum & 0.53235 & 1,136 & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At both targets, the common-node and 33-node two-moment rules give
+identical pool-best radii in all 100 pools and agree on the number of
+certified candidates in every pool at $\rho=0.30$. The common-node rule
+increases a user endpoint by one grid step in 6 of 4,800 records at
+$\gamma=1$ and 14 of 4,800 at $\gamma=0.5$, increasing 1 and 2 of the
+1,200 candidate endpoints, respectively. At each target, same-shift
+spectral evaluation and TR-Fast differ by one step for one user endpoint
+and agree on all candidate endpoints.
+
+\subsection{Guarded equal-workload timing}
+\label{sub:workload-secondary}
+At $\gamma=1$, the guarded equal-workload run matches all $75\,600$
+recorded candidate decisions to the reference masks. At $\rho=0.30$,
+CM2 and TR-Fast return the same first candidate in all $98$ pools
+available to both. TR-Fast can also return a candidate in the other two.
+The paired median cold on-demand difference (CM2 minus TR-Fast) is
+$-3.023$~ms [$-3.297$, $-2.845$]. For warm evaluation, the paired median
+difference is $+0.089$~ms [$0.082$, $0.095$].
+
+At $\gamma=0.5$, all $75\,600$ recorded candidate decisions again
+agree with the reference masks. In the accompanying first-return
+trace at $\rho=0.30$, CM2 and TR-Fast visit the same number of candidates
+and user gates and return the same first candidate in all 100 pools.
+They visit averages of 1.06 candidates and 4.10 user gates. GK-D visits
+averages of 1.09 and 4.14, respectively. In the fixed 48-gate timing
+run, the paired median cold on-demand difference for CM2 minus TR-Fast
+is $-2.886$~ms [$-3.050$, $-2.763$], and the warm difference is
+$+0.060$~ms [$0.057$, $0.062$]. The corresponding cold on-demand
+difference for CM2 minus GK-D is $-1.638$~ms [$-1.789$, $-1.540$].
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Guarded timing at $(\gamma,\rho)=(0.5,0.30)$.
+Times are in ms for a fixed order of 12 candidates and 48 user gates
+per pool. Each summary uses the per-pool medians of seven runs.}
+\label{tab:workload-secondary}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Timing & GK-D & CM2 & TR-Fast \\
+\midrule
+Cold full preparation, P50 & 8.241 & 2.701 & 5.642 \\
+Cold full total, P50 & 8.469 & 2.872 & 5.748 \\
+Cold on demand, P50 & 4.632 & 2.968 & 5.936 \\
+Cold on demand, P95 & 5.581 & 3.331 & 6.739 \\
+Warm total, P50 & 0.254 & 0.164 & 0.105 \\
+Warm total, P95 & 0.457 & 0.192 & 0.125 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Candidate selection on the confirmation cohort}
+\label{sub:selection-check}
+For the 100 disjoint pools (seeds 91001--91100) at $\gamma=0.5$,
+each method selects a candidate by its own largest certified grid radius.
+Table~\ref{tab:selection-check} evaluates each selection using TR-Fast.
+CM1 and CM2 select the same candidate in 79 pools. Relative to CM1,
+CM2 selects a candidate with a higher reference radius in 14 pools,
+the same radius in 84, and a lower radius in 2. The paired mean
+reference-radius gain is $0.00225$ [$0.00100$, $0.00375$].
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Selection at $\gamma=0.5$ on the disjoint confirmation
+cohort. The reference loss is the pool-best TR-Fast grid radius minus
+the TR-Fast grid radius of the selected candidate. Radii and losses
+are averaged over the 100 pools.}
+\label{tab:selection-check}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Quantity & CM1 & CM2 & TR-Fast \\
+\midrule
+Best certified radius & 0.50995 & 0.52795 & 0.53210 \\
+Reference radius of selection & 0.52940 & 0.53165 & 0.53210 \\
+Reference loss & 0.00270 & 0.00045 & 0 \\
+Pools with a positive loss & 21 & 9 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Weber envelope control}
+\label{sub:weber-control}
+At $\gamma=0.5$, a frozen control replaces the three-gain interference
+envelope in GK-D's directional component with the two-gain Weber
+envelope (\ref{eq:weber-bound}), keeping the angular cells, cell
+correction, radius grid, and certification threshold fixed. The run
+first reproduces all 4,800 archived GK-D user endpoints. The two
+envelopes then yield identical grid endpoints for every user, candidate,
+and pool. Both give a mean pool-best radius of $0.47090$ and certify
+1,065 candidates across all 100 pools at $\rho=0.30$. These equalities
+are for the observed grid endpoints in this cohort.
+
+\subsection{Shared-QR and block-diagonal timing across scales}
+\label{sub:shared-qr-timing}
+The three full-geometry variants agree on the user-gate and candidate
+decisions at $(\gamma,\rho)=(1,0.30)$ in both base-network and both
+scaled cohorts. The warm median results reach their availability
+ceilings for the base-network cohorts at $0.25$~ms.
+Table~\ref{tab:moment-timing-gamma05} gives the five-method first-return
+timing across budgets for the second operating point.
+Table~\ref{tab:scaled-block} gives the enlarged-codebook counts by budget.
+\input{tables/moment_runtime_gamma05.tex}
+\input{tables/scaled_block_table.tex}

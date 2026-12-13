@@ -1,0 +1,100 @@
+\section{Results}\label{sec:curvature-results}
+\subsection{Certificate tightness and candidate coverage}
+\label{sec:curvature-tightness}
+Table~\ref{tab:curvature-static} summarizes the two base-network targets.
+At $\gamma=1$, CM2 raises the mean pool-best certified radius from $0.34370$
+with GK-D to $0.38140$, a paired gain of $0.03770$ [$0.03560$, $0.03990$]
+across the 100 primary pools. Relative to TR-Fast, the mean shortfall is
+$0.00275$ [$0.00220$, $0.00330$], with matching grid radii in $48$ pools.
+At $\rho=0.30$, CM2 certifies $591$ of $1\,200$ candidates across $98$
+pools, compared with $368$ across $87$ for GK-D and $598$ across $100$ for
+TR-Fast. In the 100 static-replication pools, CM2 improves the mean best radius by
+$0.03965$ [$0.03765$, $0.04160$] relative to GK-D and raises coverage from
+$86$ to $97$ pools.
+
+At the secondary target $\gamma=0.5$, the mean radius increases from
+$0.47090$ with GK-D to $0.52915$ with CM2, a paired gain of $0.05825$
+[$0.05450$, $0.06205$]. TR-Fast reaches $0.53235$, a paired gap of
+$0.00320$ [$0.00255$, $0.00390$] to CM2. At $\rho=0.30$, GK-D, CM2,
+and TR-Fast all certify at least one candidate in each of the $100$
+pools. Candidate coverage still differs: $1\,065$, $1\,135$, and
+$1\,136$, respectively. Replacing the three-gain envelope in GK-D
+with the two-gain envelope of \citet{Weber2022NISQ} leaves all $4\,800$
+user grid endpoints unchanged at $\gamma=0.5$ under the matched grid
+and threshold (Supplementary Section~\ref{S-sub:weber-control}).
+\input{tables/curvature_static.tex}
+
+\paragraph{Configuration selection.}
+CM2 and GK-D select the same candidate in 78 primary pools. Evaluated by
+TR-Fast, CM2's selected candidate has a higher reference radius in 15
+pools, the same radius in 84, and a lower radius in one, for a mean
+difference of $0.00200$ [$0.00090$, $0.00330$]. The larger improvement in the certified radius
+reflects tighter evidence for the pool, with fewer changes in the selected
+configuration. At $\gamma=0.5$ on the confirmation cohort, CM2 reduces
+the mean shortfall of the selected configuration from the pool-best
+TR-Fast radius to $0.00045$, compared with $0.00270$ for CM1
+(Supplementary Table~\ref{S-tab:selection-check}).
+
+\subsection{Value of the first and second moments}
+\label{sec:curvature-ablation}
+In Fig.~\ref{fig:moment-control}, with $\ell_0$, the nominal margin,
+guard, threshold, and 384 multiplier
+nodes held fixed, the first moment raises the mean pool-best radius from
+$0.28505$ to $0.37610$. This increment of $0.09105$ [$0.08725$, $0.09475$]
+accounts for about $94\%$ of the gain from zero to two moments. The second
+moment adds $0.00530$ [$0.00455$, $0.00610$], leaving a gap of $0.00275$
+[$0.00220$, $0.00330$] to the same-shift spectral calculation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{figures/moment_information.pdf}
+\caption{Moment-order ablation at $\gamma=1$ across 384 shared trial
+ratios on 100 primary pools. (a) Candidate coverage over the relative-radius
+grid. (b) Mean pool-best grid radius with pointwise paired 95\% intervals
+for successive increments.}
+\label{fig:moment-control}
+\end{figure*}
+
+At $\rho=0.30$, zero, one, and two moments certify $64$, $570$, and $591$
+candidates. The first moment raises pool coverage from $29$ to $98$; the
+second adds 21 candidates while pool coverage stays at $98$. Same-shift
+spectral evaluation certifies $598$ candidates across all $100$ pools.
+The second moment thus expands choice within the tested pools.
+
+At $\gamma=0.5$, the matched-node ablation gives mean pool-best radii
+of $0.35180$, $0.51215$, $0.52915$, and $0.53235$ for zero, one, and
+two moments and same-shift spectral evaluation, respectively. The second
+moment adds $0.01700$ [$0.01480$, $0.01930$] in mean radius at this
+operating point (Supplementary Table~\ref{S-tab:moment-secondary}).
+
+\input{sections/curvature_evaluation.tex}
+
+\subsection{Where the cost advantage comes from}
+\label{sec:curvature-cost}
+Figure~\ref{fig:matched-workload} shows timing and traversal at
+$\gamma=1$. CM2 and TR-Fast inspect similar numbers of user gates in
+first-return traversal, averaging $7.06$ and $7.10$ per pool. At the
+matched workload of 48 user gates per pool, their cold on-demand medians
+are $3.788$ and $7.094$~ms. Full state construction takes $3.150$ and
+$6.687$~ms, respectively. With the state prepared, warm gate evaluation
+takes $0.281$ and $0.190$~ms. GK-D requires $8.574$~ms cold on demand
+and $1.142$~ms with cached states for the same 48 gates. It visits
+$11.23$ user gates on average in first-return traversal. The matched
+workload locates the cold advantage over TR-Fast in state construction.
+At $\gamma=0.5$ and the same $\rho$, the corresponding cold medians are
+$2.968$~ms for CM2, $5.936$~ms for TR-Fast, and $4.632$~ms for GK-D
+in the archived secondary-target session
+(Supplementary Table~\ref{S-tab:workload-secondary}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{figures/matched_workload.pdf}
+\caption{Equal-workload timing and first-return traversal at
+$(\gamma,\rho)=(1,0.30)$ on the 100 primary pools. (a) Total elapsed time
+for all 48 user gates, as the median of seven-run pool medians.
+(b) Mean number of candidates and user gates visited in a separate
+first-return traversal on the same pools.}
+\label{fig:matched-workload}
+\end{figure*}
+
+\input{sections/scaled_codebook_evaluation.tex}

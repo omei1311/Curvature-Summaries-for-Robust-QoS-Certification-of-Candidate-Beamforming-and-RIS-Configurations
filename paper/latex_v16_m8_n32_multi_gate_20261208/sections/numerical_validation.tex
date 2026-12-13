@@ -1,0 +1,55 @@
+\section{Reference solver and validation batches}
+\label{app:numerical-validation}
+Main-text Appendix~\ref{M-app:reference-rational} specifies the
+pseudoinverse trust-region dual, equivalent S-procedure LMI
+\eqref{M-eq:reference-S-lemma}, and diagonal certificate repair.
+The reference TR solver handles interior, singular, and indefinite
+hard cases to a relative primal--dual gap tolerance of $10^{-12}$
+with at most 200 multiplier iterations. It uses a feasible primal
+point, projecting to the ball if necessary, to certify an upper margin.
+
+The continuous-radius routine brackets a certified lower endpoint
+($L>\tau_s$) and an infeasible upper endpoint ($U<0$). It targets a
+bracket width of $10^{-5}$ and records \texttt{width\_met}, since
+the interval between $q^*(r)=\tau_s$ and $q^*(r)=0$ may be wider in
+flat grazing cases. The solver evaluates grid requests directly when a
+bracket straddles the requested radius.
+
+\paragraph{Radius brackets and spectral certificates.}
+The archived eight-antenna, 32-element reference batch covers 50 seeds at
+$\gamma\in\{0.5,1,2\}$. All $7\,200$ user--target instances met the
+width flag: $7\,096$ bracketed positive radii and $104$ returned
+zero-width brackets from nominal infeasibility. The largest bracket
+width was $7.63\times10^{-6}$. Every accepted SQ-D and GK-D grid endpoint
+was at or below its TR bracket's lower endpoint. A separate check
+evaluated the joint and separate directional envelopes at seven
+radii for each of the $7\,200$ user--target instances. The $100\,800$
+comparisons found zero violations of the TR primal upper margin at
+tolerance $10^{-6}\max\{1,|U|\}$. The records are under
+\nolinkurl{reference/spectral/}.
+
+\paragraph{Independent semidefinite formulation.}
+The S-procedure SDP was evaluated with CVXPY 1.4.3 and CLARABEL on
+$2\,160$ user gates in the same eight-antenna, 32-element model, at SINR
+targets $\{0.5,1,2\}$ and relative radii $\{0.06,0.15,0.30\}$.
+The audit used the full-geometry threshold
+\[
+\tau_{\rm full}=10^{-8}\max\{1,|c_q|,2r\|g\|,r^2\|A\|_2\}.
+\]
+It decided all gates ($1\,811$ certified feasible and $349$ certified
+infeasible), with zero erroneous gate decisions and zero bound-order
+violations under the recorded audit tolerances. The largest absolute
+difference between the SDP objective and the TR reference margin was
+$3.73\times10^{-8}$. All primal witnesses satisfied the ball check,
+including $1\,084$ after projection. The SDP audit records are under
+\nolinkurl{reference/sdp/}.
+
+\paragraph{Angular resolution.}
+At $256$, $1024$, and $4096$ cells, the $Q_G$ envelope certified
+$702$, $704$, and $704$ of $1\,080$ exploration candidate gates and
+$328$, $329$, and $329$ of $540$ validation candidate gates, respectively.
+The corresponding separate-gain counts were $696$, $697$, and $697$
+for exploration and $323$, $324$, and $324$ for validation. Both
+envelopes had zero false acceptances in these batches. The records are
+under \nolinkurl{reference/angular/}. All three validation directories
+are in \nolinkurl{V13_M8_N32_20261207.zip}.

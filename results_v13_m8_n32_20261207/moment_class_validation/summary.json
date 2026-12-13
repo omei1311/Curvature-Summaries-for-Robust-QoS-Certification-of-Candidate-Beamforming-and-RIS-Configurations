@@ -1,0 +1,215 @@
+{
+  "seed": 20261124,
+  "synthetic_measures": 40,
+  "normalized_grid_size": 129,
+  "analytic_atoms_included": true,
+  "normalized_theta_trials": [
+    0.05,
+    0.2,
+    0.75,
+    2.0,
+    8.0
+  ],
+  "normalized_radius_trials": [
+    0.15,
+    0.7,
+    2.0
+  ],
+  "solver": "scipy.optimize.linprog(method=highs)",
+  "numpy_version": "1.26.4",
+  "scipy_version": "1.13.1",
+  "normalized_lp_tolerance": 1e-09,
+  "normalized_check_tolerance": 1e-08,
+  "lp_count": 600,
+  "finite_profile_count": 360,
+  "max_normalized_lp_gap": 2.360053680261487e-10,
+  "max_normalized_moment_residual": 1.0907941216942163e-12,
+  "max_normalized_finite_profile_gap": 2.3600532639278526e-10,
+  "exact_examples": 5,
+  "exact_level_trials": 60,
+  "exact_checks": [
+    {
+      "case": "zero_mass",
+      "theta_trials": 4,
+      "levels": 3,
+      "moments": [
+        "0",
+        "0",
+        "0"
+      ],
+      "extremizers": [
+        [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "3",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "zero_first_moment",
+      "theta_trials": 4,
+      "levels": 3,
+      "moments": [
+        "5/2",
+        "0",
+        "0"
+      ],
+      "extremizers": [
+        [
+          [
+            "0",
+            "5/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "5/2"
+          ],
+          [
+            "3",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "5/2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "zero_variance",
+      "theta_trials": 4,
+      "levels": 3,
+      "moments": [
+        "5/2",
+        "35/12",
+        "245/72"
+      ],
+      "extremizers": [
+        [
+          [
+            "0",
+            "5/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "55/36"
+          ],
+          [
+            "3",
+            "35/36"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "7/6",
+            "5/2"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "upper_second_moment_boundary",
+      "theta_trials": 4,
+      "levels": 3,
+      "moments": [
+        "5/2",
+        "3",
+        "9"
+      ],
+      "extremizers": [
+        [
+          [
+            "0",
+            "5/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "3/2"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "3/2"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "interior",
+      "theta_trials": 4,
+      "levels": 3,
+      "moments": [
+        "3/2",
+        "47/18",
+        "2543/432"
+      ],
+      "extremizers": [
+        [
+          [
+            "0",
+            "3/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "17/27"
+          ],
+          [
+            "3",
+            "47/54"
+          ]
+        ],
+        [
+          [
+            "0",
+            "5215/15258"
+          ],
+          [
+            "2543/1128",
+            "8836/7629"
+          ]
+        ]
+      ]
+    }
+  ],
+  "scope": "unrestricted nonnegative measures on the stated spectral support"
+}

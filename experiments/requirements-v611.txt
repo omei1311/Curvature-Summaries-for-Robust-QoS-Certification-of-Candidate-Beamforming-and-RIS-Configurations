@@ -1,0 +1,6 @@
+# Numerical environment used for the reported simulations and plots.
+# Python 3.12.7 was used; the package supports Python 3.10 and later.
+numpy==1.26.4
+scipy==1.13.1
+matplotlib==3.9.2
+threadpoolctl==3.5.0

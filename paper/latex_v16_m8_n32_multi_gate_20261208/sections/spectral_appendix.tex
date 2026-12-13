@@ -1,0 +1,235 @@
+\section{Six-summary spectral infimum and Weber correspondence}
+\label{sec:certificates}
+Consider the six-summary tuple $s=(p,a,I_0,\alpha,\beta,\beta_0)$ and
+projector $P=I-vv^H$ in Main-text
+Section~\ref{M-sec:spectral-comparators}, with $r\ge0$, $\gamma>0$,
+$\sigma^2\ge0$, and $p>0$. Compatibility requires
+\begin{equation}
+ \max\{\alpha,\beta\}\le\beta_0\le\sqrt{\alpha^2+\beta^2}.
+ \label{eq:spectral-compatibility}
+\end{equation}
+For $n\ge5,m\ge3$ and nonnegative summaries,~\eqref{eq:spectral-compatibility}
+together with $\beta=0\Rightarrow I_0=\alpha a$ and
+$\beta_0=\alpha\Rightarrow I_0\ge\alpha a$ characterizes nonemptiness of
+$\mathcal C_{n,m}(s)$ (Section~\ref{app:nonemptiness}). Write
+$B^*(s)=\inf_{\mathcal X\in\mathcal C_{n,m}(s)}q^*(\mathcal X;r)$ for the
+class infimum without a nominal-norm cap.
+
+\subsection{Directional envelope}
+Write $e=tv+w$ with $v^Hw=0$, $x=|t|$, and $\|w\|\le y$. For unit
+$u\perp v$, put $d=C^Hv$, $\ell=C^Hu$, and $\omega=\|\ell\|\le\beta$.
+The compression of $CC^H$ to $\Span\{v,u\}$ in the basis $(v,u)$ is the
+Gram matrix with diagonal $(\alpha^2,\omega^2)$ and off-diagonal entry
+$d^H\ell$. It lies between $0$ and $\beta_0^2I_2$. Nonnegativity of the
+two determinants gives
+\begin{equation}
+\begin{aligned}
+ |d^H\ell|&\le\min\{\alpha\omega,
+                       \delta\sqrt{\beta_0^2-\omega^2}\},\\
+ \delta&=\sqrt{\beta_0^2-\alpha^2},\qquad
+ \nu=\sqrt{\beta_0^2-\beta^2}.
+\end{aligned}
+\label{eq:cross-term-bound}
+\end{equation}
+\begin{theorem}[Directional envelope]
+\label{thm:directional-envelope}
+For compatible gains and $x,y\ge0$, every compatible operator satisfies
+$\|C^He\|\le R(x,y)$ with $R(x,y)$ given by Main-text
+Eq.~\eqref{M-eq:R-piecewise-main} and
+\begin{equation}
+\begin{aligned}
+ R^2(x,y)=\max_{0\le\omega\le\beta}\bigl\{&\alpha^2x^2+\omega^2y^2\\
+ &+2xy\min\{\alpha\omega,
+             \delta\sqrt{\beta_0^2-\omega^2}\}\bigr\}.
+\end{aligned}
+\label{eq:R-maximization}
+\end{equation}
+For $n,m\ge3$, $R(x,y)$ is the sharp maximum of $\|C^He\|$ over
+compatible operators at each $(x,y)$. Its branches agree at transition
+points.
+\end{theorem}
+\begin{proof}
+If $w\ne0$, use $u=w/\|w\|$ and bound the cross term in
+$\|td+\|w\|\ell\|^2$ by $2x\|w\||d^H\ell|$. This quadratic upper bound is
+nondecreasing in $\|w\|$, giving~\eqref{eq:R-maximization} as an upper
+bound at $y$. The case $w=0$ follows from the same bound with zero
+orthogonal component. Compatibility gives $\delta\le\beta$ and
+$\nu\le\alpha$. On $\omega\in[0,\delta]$, the maximand is
+$(\alpha x+\omega y)^2$, maximized at $\omega=\delta$. On
+$[\delta,\beta]$, for $y>0$ put
+$k=\sqrt{\beta_0^2-\omega^2}\in[\nu,\alpha]$; maximizing the concave
+quadratic $\alpha^2x^2+\beta_0^2y^2-y^2k^2+2xy\delta k$ projects
+$\delta x/y$ onto $[\nu,\alpha]$, yielding
+Eq.~\eqref{M-eq:R-piecewise-main} (with $R=\alpha x$ at $y=0$, and
+$R=\beta y$ or $\alpha x$ when $\alpha=0$ or $\beta=0$). The first and
+third squared branch values differ from $\beta_0^2(x^2+y^2)$ by
+$-(\delta x-\nu y)^2$ and $-(\delta x-\alpha y)^2$, respectively, so the
+branches join. Section~\ref{app:directional-realization} realizes the
+bound while matching $(\alpha,\beta,\beta_0)$.
+\end{proof}
+Monotonicity yields the separate-gain upper bound
+$R_{\mathrm{sep}}=\min\{\beta_0\sqrt{x^2+y^2},\alpha x+\beta y\}$ and
+$Q_{\mathrm{sep}}(r)\le Q_G(r)\le q^*(r)$. The directional bound is the
+maximum of $\|xd+y\ell\|$ over compatible operators for fixed orthonormal
+input directions. The triangle inequality in each operator gives
+$|\Delta R|\le\alpha|\Delta x|+\beta|\Delta y|$.
+
+\subsection{Nonemptiness and directional realization}
+\label{app:nonemptiness}
+\label{app:directional-realization}
+Splitting inputs into $v$ and $v^\perp$ yields
+\eqref{eq:spectral-compatibility}; $\beta=0$ implies $C^H=(C^Hv)v^H$ and
+$I_0=\alpha a$, while $\beta_0=\alpha>0$ implies $CC^Hv=\alpha^2v$ and
+$I_0\ge\alpha a$. Conversely, with $v=e_1$ and $b=\sqrt p\,e_1$: take
+$C=0,\hat h=ae_1$ for $\alpha=\beta=0$; $C^H=[\alpha,0],\hat h=ae_1$ for
+$\beta=0<\alpha$; $C^H=[0,\beta],\hat h=(a,I_0/\beta)^T$ for
+$\alpha=0<\beta=\beta_0$; $C^H=\diag(\alpha,\beta)$ and
+$\hat h=(a,\sqrt{I_0^2-\alpha^2a^2}/\beta)^T$ for
+$\beta_0=\alpha>0,\beta>0$; and for $0<\alpha<\beta_0$,
+\begin{equation}
+ C^H=\begin{bmatrix}\alpha&\delta&0\\0&0&\beta\end{bmatrix},\qquad
+ \hat h=\bigl(a,(I_0-\alpha a)/\delta,0\bigr)^T,
+ \label{eq:compatibility-instance}
+\end{equation}
+followed by zero padding to $(n,m)$.
+
+To realize $R(x,y)$ for $\alpha>0$, let $k=\proj_{[\nu,\alpha]}(\delta x/y)$
+for $y>0$ ($k=\alpha$ if $y=0$) and set in $\C^3$:
+\begin{equation}
+ d=\begin{bmatrix}\alpha\\0\\0\end{bmatrix},\qquad
+ \ell=\begin{bmatrix}\delta k/\alpha\\
+ \beta_0\sqrt{1-k^2/\alpha^2}\\0\end{bmatrix}.
+ \label{eq:directional-vectors}
+\end{equation}
+Then $\|d\|=\alpha$, $d^H\ell=\delta k$, $\|\ell\|^2=\beta_0^2-k^2\le\beta^2$,
+$dd^H+\ell\ell^H\preceq\beta_0^2I_3$, and $\|xd+y\ell\|=R(x,y)$. For
+orthonormal $v,u,u'$, $C^H=[d,\ell,\beta e_3][v,u,u']^H$ matches
+$(\alpha,\beta,\beta_0)$ and attains $R(x,y)$ (with rank-one or zero
+operators covering $\alpha=0$ or $\beta=0$). The realizing operator may
+depend on $(x,y)$.
+
+\subsection{Matching sequence for the class infimum}
+\label{app:epsilon-completion}
+Under the hypotheses of Main-text Theorem~\ref{M-thm:six-scalar-infimum},
+$Q_G(r)\le\inf q^*$ holds by triangle inequality. For $\alpha>0$ and
+$r>0$, pick a minimizing $x\in[0,r]$ in~\eqref{M-eq:QG}, set
+$y=\sqrt{r^2-x^2}$, and contract $\ell_\varepsilon=(1-\varepsilon)\ell$
+for $\varepsilon\in(0,1)$ using~\eqref{eq:directional-vectors}. Writing
+$d_2,z\in\C^2$ for the top two entries of $d,\ell_\varepsilon$, the
+planar family is $S(t)=d_2d_2^H+(1-t)zz^H+t\beta^2I_2$. At $t=0$, a unit
+vector attaining $\beta_0^2$ would be orthogonal to the uncontracted
+$\ell$ in the plane, since the contraction strictly reduces every
+contribution from $\ell$. Along such a vector the quadratic form is at
+most $\alpha^2<\beta_0^2$. At $t=1$ the top eigenvalue is
+$\alpha^2+\beta^2\ge\beta_0^2$. By continuity there is
+$t_\varepsilon\in(0,1]$ with $\|S(t_\varepsilon)\|_2=\beta_0^2$. Define
+\begin{equation}
+\begin{aligned}
+ T_\varepsilon&=\diag\bigl((1-t_\varepsilon)zz^H
+                         +t_\varepsilon\beta^2I_2,\beta^2\bigr),\\
+ M_\varepsilon&=T_\varepsilon-\ell_\varepsilon\ell_\varepsilon^H
+ =\diag\bigl(t_\varepsilon(\beta^2I_2-zz^H),\beta^2\bigr)\succ0.
+\end{aligned}
+\label{eq:epsilon-completion}
+\end{equation}
+Then $\|T_\varepsilon\|_2=\beta^2$ and $\|dd^H+T_\varepsilon\|_2=\beta_0^2$,
+so $B_\varepsilon=[\ell_\varepsilon,M_\varepsilon^{1/2}]\in\C^{3\times4}$
+has full row rank and $C_\varepsilon^H=[d,B_\varepsilon]$ matches
+$(\alpha,\beta,\beta_0)$ exactly. With $b=\sqrt p\,e_1$ and
+$u_\varepsilon=-xd-y\ell_\varepsilon\ne0$, solving
+$B_\varepsilon\hat h_\perp=I_0u_\varepsilon/\|u_\varepsilon\|-ad$ and
+setting $\hat h_\varepsilon=(a,\hat h_\perp)^T$ matches $(p,a,I_0)$. The
+perturbation $e_\varepsilon=(-x,-y,0,0,0)^T$ yields margin
+$p(a-x)^2-\gamma(I_0+\|u_\varepsilon\|)^2-\gamma\sigma^2$, and since
+$0\le R-\|u_\varepsilon\|\le\varepsilon y\beta$,
+\begin{equation}
+ 0\le q_\varepsilon^*(r)-Q_G(r)
+ \le\gamma(2I_0+2R)\varepsilon y\beta\xrightarrow{\varepsilon\downarrow0}0.
+ \label{eq:epsilon-gap}
+\end{equation}
+For $\alpha=0$, $C^H=[0,\beta]$, $\hat h=(a,I_0/\beta)^T$,
+$b=\sqrt p\,e_1$, and $e=(-x,y)^T$ attain $Q_G(r)$ directly; $r=0$ is
+immediate, and zero padding embeds into $(n,m)$.
+
+\subsection{Finite attainment}
+\label{app:finite-attainment}
+At a strict-middle minimizer, $k=\delta x/y\in(\nu,\alpha)$ and
+$\omega^2=\beta_0^2-k^2<\beta^2$. Let $\lambda_2=\alpha^2-k^2$ be the
+second planar eigenvalue of $dd^H+\ell\ell^H$ with unit planar
+eigenvector $z_\perp$, and set
+\begin{equation}
+\begin{aligned}
+ t&=\tfrac12\min\{\beta^2-\omega^2,\beta_0^2-\lambda_2\}>0,\\
+ B&=[\ell,\sqrt t\,z_\perp,\beta e_3].
+\end{aligned}
+\label{eq:middle-completion}
+\end{equation}
+Because any top planar eigenvector $w$ satisfies $w^H\ell\ne0$, $\ell$
+and $z_\perp$ span $\C^2$, so $B$ has full row rank while preserving
+$\|B\|_2=\beta$ and $\|[d,B]\|_2=\beta_0$. Solving
+$B\hat h_\perp=-I_0(xd+y\ell)/R-ad$ with $\hat h=(a,\hat h_\perp)^T$ and
+$e=(-x,-y,0,0)^T$ attains $Q_G(r)$ at finite $\|\hat h\|$. At a
+third-branch minimizer (or anywhere when $\beta_0^2=\alpha^2+\beta^2$,
+so $\delta=\beta$), the three-column construction
+\begin{equation}
+\begin{aligned}
+ C^H&=\begin{bmatrix}\alpha&\delta&0\\0&0&\beta\end{bmatrix},\\
+ \hat h&=\bigl(a,-(I_0+\alpha a)/\delta,0\bigr)^T,\qquad
+ b=\sqrt p\,e_1
+\end{aligned}
+\label{eq:third-attainer}
+\end{equation}
+with $e=(-x,-y,0)^T$ aligns nominal and perturbation interference to
+attain $Q_G(r)$ exactly.
+
+\subsection{Correspondence with Weber et al.}
+\label{app:weber-mapping}
+For $\beta_0>0$, $r_0=\sqrt{x^2+y^2}>0$, and unit $u\perp v$, put
+$M=CC^H/\beta_0^2$, $O=2M-I$, $\rho_q=vv^H$, and $\sigma_q=\psi\psi^H$
+with $\psi=(xv+yu)/r_0$. Then $0\preceq M\preceq I$, $-I\preceq O\preceq I$,
+$\langle O\rangle_{\rho_q}=2t_0-1$ with $t_0=\alpha^2/\beta_0^2$, and
+state fidelity is $1-\varepsilon$ with $\varepsilon=y^2/r_0^2$.
+Theorem~1 of~\citet{Weber2022NISQ} gives
+\begin{equation}
+ \langle M\rangle_{\sigma_q}
+ \le\bigl(\sqrt{(1-\varepsilon)t_0}+\sqrt{\varepsilon(1-t_0)}\bigr)^2
+ =\frac{(\alpha x+\delta y)^2}{\beta_0^2r_0^2}
+ \label{eq:weber-bound}
+\end{equation}
+whenever $\varepsilon\le 1-t_0$ (equivalently $\delta x\ge\alpha y$).
+Since $\langle M\rangle_{\sigma_q}=\|C^H(xv+yu)\|^2/(\beta_0^2r_0^2)$,
+this recovers the third branch of Main-text
+Eq.~\eqref{M-eq:R-piecewise-main}.
+
+For $\beta_0>\alpha$, let $R_{\mathrm{W}}$ be $\alpha x+\delta y$ on
+$\delta x\ge\alpha y$ and $\beta_0\sqrt{x^2+y^2}$ elsewhere. This uses
+the Weber bound on its valid branch and the spectral cap outside it. For
+$0\le r\le a$, set $x_t=r\alpha/\beta_0$ and take $y=\sqrt{r^2-x^2}$.
+Both envelopes reach $\beta_0r$ at $x_t$. For $x<x_t$, both interference
+bounds are at most $\beta_0r$, while $p(a-x)^2\ge p(a-x_t)^2$. Both
+minima in Main-text Eq.~\eqref{M-eq:QG} can therefore be taken over
+$[x_t,r]$, where $R=R_{\mathrm{W}}$. For $r\ge a$, $e=-(v^H\hat h)v$ is
+feasible and forces $q^*(r)\le0$. Thus the Weber branch and spectral cap
+suffice for positive-threshold decisions using the continuous six-summary
+bound.
+
+\subsection{Conditioning on the nominal norm}
+\label{sub:nominal-norm-slice}
+For a nonempty slice $\mathcal C_{n,m}(s,H)$ with the additional
+constraint $\|\hat h\|=H$, the infimum at fixed absolute $r$ is a
+minimum. The fixed norms of $b$, $\hat h$, and $C$ make the closed slice
+compact, and $q^*(\mathcal X;r)$ is continuous in $\mathcal X$ by
+minimization over the fixed compact error ball. Since this is a subset of
+$\mathcal C_{n,m}(s)$, its minimum is at least $Q_G(r)$.
+
+The inequality can be strict enough to change certification. Take $n=5$,
+$m=3$, $s=(4,1,1,1,1,\sqrt2)$, $\gamma=\sigma^2=1$, and $r=1/4$. At
+$x=r$, Main-text Eq.~\eqref{M-eq:QG} gives $Q_G(r)\le -5/16$. The slice
+with $H=a=1$ is nonempty, for example with $b=2e_1$, $\hat h=e_1$, and
+$C^H$ having first row $(1,1,0,0,0)$ and other rows zero. In this slice
+$\hat h$ is parallel to $v$. With $t=|v^H(\hat h+e)|\ge 3/4$ and
+$y=\|Pe\|\le 1/4$, the interference amplitude is at most $t+y$. The
+margin is thus at least $4t^2-(t+y)^2-1$. This expression increases with
+$t$ and decreases with $y$ on the stated ranges, giving $q^*(r)\ge 1/4$
+throughout the slice. The same instance-wise safety statement applies
+when the supplied absolute radius is $r=\rho H$.

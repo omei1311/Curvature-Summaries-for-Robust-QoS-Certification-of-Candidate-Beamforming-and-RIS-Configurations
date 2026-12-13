@@ -1,0 +1,293 @@
+{
+  "seed_start": 8301,
+  "seed_end": 8400,
+  "seed_count": 100,
+  "protocol_sha256": "b71b84a8e2a6a7963d6f8b5a508e6eba8d56b52b95149e45a9c30c5884922c26",
+  "checks": {
+    "endpoint_order": 43200,
+    "exact_fixed_gates": 28800,
+    "exact_endpoint_boundaries": 28622,
+    "rational_witnesses": 36812,
+    "grid_boundary_and_gate": 227671
+  },
+  "minimum_rational_slack": 4.289245256867063e-08,
+  "outcomes": {
+    "0.5": {
+      "methods": {
+        "SQ_dir": {
+          "mean_best_rho": 0.4666,
+          "grid_available_pools": 100,
+          "gates": {
+            "015": {
+              "certified_candidates": 1196,
+              "certified_pools": 100
+            },
+            "030": {
+              "certified_candidates": 1056,
+              "certified_pools": 100
+            }
+          }
+        },
+        "GK_dir": {
+          "mean_best_rho": 0.47090000000000004,
+          "grid_available_pools": 100,
+          "gates": {
+            "015": {
+              "certified_candidates": 1197,
+              "certified_pools": 100
+            },
+            "030": {
+              "certified_candidates": 1065,
+              "certified_pools": 100
+            }
+          }
+        },
+        "MOMENT2": {
+          "mean_best_rho": 0.52915,
+          "grid_available_pools": 100,
+          "gates": {
+            "015": {
+              "certified_candidates": 1199,
+              "certified_pools": 100
+            },
+            "030": {
+              "certified_candidates": 1135,
+              "certified_pools": 100
+            }
+          }
+        },
+        "EXACT_TR_FAST": {
+          "mean_best_rho": 0.5323499999999999,
+          "grid_available_pools": 100,
+          "gates": {
+            "015": {
+              "certified_candidates": 1199,
+              "certified_pools": 100
+            },
+            "030": {
+              "certified_candidates": 1136,
+              "certified_pools": 100
+            }
+          }
+        }
+      },
+      "paired_radius": {
+        "MOMENT2_minus_GK_dir": {
+          "mean": 0.05825000000000002,
+          "ci95": [
+            0.054500000000000014,
+            0.06205000000000001
+          ],
+          "positive": 100,
+          "zero": 0,
+          "negative": 0
+        },
+        "MOMENT2_minus_SQ_dir": {
+          "mean": 0.06255000000000002,
+          "ci95": [
+            0.05835000000000002,
+            0.06670000000000001
+          ],
+          "positive": 100,
+          "zero": 0,
+          "negative": 0
+        },
+        "EXACT_TR_FAST_minus_MOMENT2": {
+          "mean": 0.0032000000000000006,
+          "ci95": [
+            0.00255,
+            0.003899999999999998
+          ],
+          "positive": 54,
+          "zero": 46,
+          "negative": 0
+        }
+      }
+    },
+    "1": {
+      "methods": {
+        "SQ_dir": {
+          "mean_best_rho": 0.34049999999999997,
+          "grid_available_pools": 100,
+          "gates": {
+            "015": {
+              "certified_candidates": 1120,
+              "certified_pools": 100
+            },
+            "030": {
+              "certified_candidates": 345,
+              "certified_pools": 84
+            }
+          }
+        },
+        "GK_dir": {
+          "mean_best_rho": 0.34370000000000006,
+          "grid_available_pools": 100,
+          "gates": {
+            "015": {
+              "certified_candidates": 1120,
+              "certified_pools": 100
+            },
+            "030": {
+              "certified_candidates": 368,
+              "certified_pools": 87
+            }
+          }
+        },
+        "MOMENT2": {
+          "mean_best_rho": 0.38139999999999996,
+          "grid_available_pools": 100,
+          "gates": {
+            "015": {
+              "certified_candidates": 1131,
+              "certified_pools": 100
+            },
+            "030": {
+              "certified_candidates": 591,
+              "certified_pools": 98
+            }
+          }
+        },
+        "EXACT_TR_FAST": {
+          "mean_best_rho": 0.38415,
+          "grid_available_pools": 100,
+          "gates": {
+            "015": {
+              "certified_candidates": 1131,
+              "certified_pools": 100
+            },
+            "030": {
+              "certified_candidates": 598,
+              "certified_pools": 100
+            }
+          }
+        }
+      },
+      "paired_radius": {
+        "MOMENT2_minus_GK_dir": {
+          "mean": 0.0377,
+          "ci95": [
+            0.03559999999999999,
+            0.03989999999999999
+          ],
+          "positive": 100,
+          "zero": 0,
+          "negative": 0
+        },
+        "MOMENT2_minus_SQ_dir": {
+          "mean": 0.0409,
+          "ci95": [
+            0.038599999999999995,
+            0.043250000000000004
+          ],
+          "positive": 100,
+          "zero": 0,
+          "negative": 0
+        },
+        "EXACT_TR_FAST_minus_MOMENT2": {
+          "mean": 0.0027500000000000003,
+          "ci95": [
+            0.0021999999999999997,
+            0.0033
+          ],
+          "positive": 52,
+          "zero": 48,
+          "negative": 0
+        }
+      }
+    },
+    "2": {
+      "methods": {
+        "SQ_dir": {
+          "mean_best_rho": 0.21665000000000004,
+          "grid_available_pools": 100,
+          "gates": {
+            "015": {
+              "certified_candidates": 447,
+              "certified_pools": 96
+            },
+            "030": {
+              "certified_candidates": 2,
+              "certified_pools": 2
+            }
+          }
+        },
+        "GK_dir": {
+          "mean_best_rho": 0.21825000000000003,
+          "grid_available_pools": 100,
+          "gates": {
+            "015": {
+              "certified_candidates": 451,
+              "certified_pools": 96
+            },
+            "030": {
+              "certified_candidates": 2,
+              "certified_pools": 2
+            }
+          }
+        },
+        "MOMENT2": {
+          "mean_best_rho": 0.24004999999999999,
+          "grid_available_pools": 100,
+          "gates": {
+            "015": {
+              "certified_candidates": 529,
+              "certified_pools": 98
+            },
+            "030": {
+              "certified_candidates": 10,
+              "certified_pools": 8
+            }
+          }
+        },
+        "EXACT_TR_FAST": {
+          "mean_best_rho": 0.2414,
+          "grid_available_pools": 100,
+          "gates": {
+            "015": {
+              "certified_candidates": 529,
+              "certified_pools": 98
+            },
+            "030": {
+              "certified_candidates": 13,
+              "certified_pools": 10
+            }
+          }
+        }
+      },
+      "paired_radius": {
+        "MOMENT2_minus_GK_dir": {
+          "mean": 0.0218,
+          "ci95": [
+            0.0203,
+            0.023350000000000003
+          ],
+          "positive": 100,
+          "zero": 0,
+          "negative": 0
+        },
+        "MOMENT2_minus_SQ_dir": {
+          "mean": 0.023399999999999994,
+          "ci95": [
+            0.021650000000000006,
+            0.0252
+          ],
+          "positive": 100,
+          "zero": 0,
+          "negative": 0
+        },
+        "EXACT_TR_FAST_minus_MOMENT2": {
+          "mean": 0.0013500000000000012,
+          "ci95": [
+            0.0009000000000000008,
+            0.0018000000000000017
+          ],
+          "positive": 27,
+          "zero": 73,
+          "negative": 0
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 158.49
+}

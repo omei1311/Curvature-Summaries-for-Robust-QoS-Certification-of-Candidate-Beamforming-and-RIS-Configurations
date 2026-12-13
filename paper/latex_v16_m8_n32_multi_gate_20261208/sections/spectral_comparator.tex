@@ -1,0 +1,137 @@
+\subsection{Spectral and full-geometry comparators}
+\label{sec:spectral-comparators}
+To characterize the tightness ceiling of moment-free operator summaries, let
+$s=(p,a,I_0,\alpha,\beta,\beta_0)$ augment~\eqref{eq:nominal-summaries} with
+the subspace interference gains on $v$ and $P=I-vv^H$:
+\begin{equation}
+ \alpha=\|C^Hv\|,\qquad \beta=\|C^HP\|_2,
+ \label{eq:spectral-gains}
+\end{equation}
+satisfying $\max\{\alpha,\beta\}\le\beta_0\le\sqrt{\alpha^2+\beta^2}$. Put
+$\delta=\sqrt{\beta_0^2-\alpha^2}$ and $\nu=\sqrt{\beta_0^2-\beta^2}$. Over
+all compatible interference matrices $C$, an error with parallel component
+$x=|v^He|\ge0$ and orthogonal norm at most $y\ge0$ obeys $\|C^He\|\le R(x,y)$
+(Supplementary Theorem~\ref{S-thm:directional-envelope}), where
+\begingroup\small
+\begin{equation}
+ R(x,y)=\begin{cases}
+ \sqrt{\alpha^2x^2+\beta^2y^2+2\delta\nu xy},&\delta x\le\nu y,\\
+ \beta_0\sqrt{x^2+y^2},&\nu y<\delta x<\alpha y,\\
+ \alpha x+\delta y,&\delta x\ge\alpha y.
+ \end{cases}
+\label{eq:R-piecewise-main}
+\end{equation}
+\endgroup
+Combining $|v^H(\hat h+e)|\ge|a-x|$ and $y\le\sqrt{r^2-x^2}$ yields the
+six-summary lower bound $q^*(r)\ge Q_G(r)$, with
+\begin{equation}
+\begin{aligned}
+ Q_G(r)=\min_{0\le x\le r}\bigl\{&p(a-x)^2-\gamma\sigma^2\\
+ &-\gamma[I_0+R(x,\sqrt{r^2-x^2})]^2\bigr\}.
+\end{aligned}
+\label{eq:QG}
+\end{equation}
+
+\begin{theorem}[Six-summary class infimum]
+\label{thm:six-scalar-infimum}
+Fix $n\ge5$, $m\ge3$, $r\ge0$, $\gamma>0$, $\sigma^2\ge0$, and a compatible
+descriptor $s$ with $p>0$, $a,I_0\ge0$, $\beta>0$, and $\beta_0>\alpha\ge0$.
+Whenever the compatible class $\mathcal C_{n,m}(s)$ of triples $(b,\hat h,C)$
+is nonempty, at fixed absolute radius $r$ and unrestricted $\|\hat h\|$,
+\begin{equation}
+ \inf_{\mathcal X\in\mathcal C_{n,m}(s)}q^*(\mathcal X;r)=Q_G(r),
+ \label{eq:six-scalar-infimum}
+\end{equation}
+with finite attainment for $r=0$, $\alpha=0$, any minimizer in the strict
+middle or third branch of~\eqref{eq:R-piecewise-main}, or
+$\beta_0^2=\alpha^2+\beta^2$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+Norm-preserving block completion \citep{Davis1982Dilation} constructs a
+sequence of compatible operators $C_\varepsilon$ whose orthogonal block has
+full row rank while retaining $(\alpha,\beta,\beta_0)$, allowing $\hat h_\perp$
+to match $I_0$ in the exact adverse interference phase as $\varepsilon\downarrow
+0$ (Supplementary Sections~\ref{S-app:epsilon-completion}--\ref{S-app:finite-attainment};
+at $\beta_0=\alpha>0$, parallel and orthogonal interference outputs decouple
+and~\eqref{eq:QG} remains valid).
+\end{proof}
+\paragraph{Scope under observed channel norms.}
+Two structural properties connect
+Theorem~\ref{thm:six-scalar-infimum} to online certification: first, when
+$\beta_0>\alpha$ and $0\le r\le a$, the two-gain \citet{Weber2022NISQ}
+envelope $R_{\mathrm{W}}$ (third branch plus spectral cap) yields the exact
+same continuous value $Q_G(r)$ because any interior minimum occurs on
+$x\ge r\alpha/\beta_0$ where $R=R_{\mathrm{W}}$ (Supplementary
+Section~\ref{S-app:weber-mapping}); second, evaluating relative radii
+$r=\rho H$ conditions on $\|\hat h\|=H$, narrowing $\mathcal C_{n,m}(s)$ to a
+compact slice whose worst-case margin can strictly exceed $Q_G(r)$
+(Supplementary Section~\ref{S-sub:nominal-norm-slice}).
+
+To couple the spectral envelope with $\kappa=\|g\|$ and $H$, recall the
+zero-moment bound
+\begin{equation}
+ L_{\mathrm{quad}}(r)=c_q-2r\kappa-\gamma\beta_0^2r^2.
+ \label{eq:quadratic-bound}
+\end{equation}
+Writing $U_H=\sqrt{H^2-a^2}$ and $c=p-\gamma\alpha^2$, the operator bound
+$(CC^H)^2\preceq\beta_0^2CC^H$ with $v^HCC^Hv=\alpha^2$ implies
+$\|PCC^Hv\|\le\alpha\delta$, confining $\eta=|v^Hg|$ to $[\eta_L,\eta_U]$:
+\begin{equation}
+\begin{aligned}
+ \eta_L&=\max\{0,pa-\gamma\alpha I_0,|c|a-\gamma\alpha\delta U_H\},\\
+ \eta_U&=\min\{\kappa,pa+\gamma\alpha I_0,|c|a+\gamma\alpha\delta U_H\}.
+\end{aligned}
+\label{eq:directional-gradient-interval}
+\end{equation}
+Bounding $\operatorname{Re}(e^Hg)\ge-D(x,y)$ for $e=tv+w$ ($x=|t|$,
+$y=\|w\|$) via
+\begin{equation}
+ D(x,y)=\max_{\eta\in[\eta_L,\eta_U]}
+ \bigl\{\eta x+\sqrt{\kappa^2-\eta^2}\,y\bigr\}
+ \label{eq:directional-penalty}
+\end{equation}
+yields the direction-aware bound
+\begin{equation}
+\begin{aligned}
+ L_{\mathrm{dir}}[R](r)=c_q+\min_{\substack{x,y\ge0\\x^2+y^2\le r^2}}
+ \bigl\{&px^2-\gamma R(x,y)^2\\
+ &-2D(x,y)\bigr\}.
+\end{aligned}
+\label{eq:direction-aware-value}
+\end{equation}
+Discretizing $[0,\pi/2]$ into $N_\theta=1024$ Lipschitz-guarded angular cells
+defines the composite comparator
+\begin{equation}
+ \mathrm{GK\mbox{-}D}=\max\{L_{\mathrm{quad}},
+ Q_{G,\mathrm{cell}},L_{\mathrm{dir},N_\theta}[R]\},
+ \label{eq:direction-aware-composites}
+\end{equation}
+where GK omits $L_{\mathrm{dir},N_\theta}[R]$ and SQ-D replaces $R$ with
+$R_{\mathrm{sep}}=\min\{\beta_0\sqrt{x^2+y^2},\alpha x+\beta y\}$
+(Supplementary Section~\ref{S-app:direction-aware-proof}).
+
+For full-geometry certification, TR solves the Hermitian trust-region dual
+to $10^{-12}$ relative primal--dual gap tolerance (Appendix~\ref{app:reference-rational}),
+and TR-Fast compresses each user's operator independently onto
+$\operatorname{span}[b_u,C_u]$ via per-user thin QR. Because a candidate pool
+entry specifies one multiuser beam matrix $B=[b_1,\ldots,b_U]$, two stronger
+full-geometry baselines exploit cross-user structure:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+\item \textbf{Candidate-shared QR (TR-Shared):} Factors $B=QR_B$ and forms
+$R_BR_B^H$ and $B^HB$ once per reached candidate; each reached user forms its
+$k\times k$ compressed operator $(1+\gamma)z_uz_u^H-\gamma R_BR_B^H$
+($z_u=Q^Hb_u$) and extracts $\beta_0^2$ from the corresponding principal
+submatrix of $B^HB$. TR-Shared applies to arbitrary cooperative or cell-free
+beam matrices.
+\item \textbf{Station-block-diagonal QR (TR-Block):} In cellular downlinks
+where station $\ell\in\{1,\ldots,L\}$ transmits over its own $M$ antennas to
+$K$ served users, $B=\diag(W_1,\ldots,W_L)$ with $W_\ell\in\C^{M\times K}$.
+TR-Block factors $W_\ell=Q_\ell R_\ell$ and diagonalizes the non-serving
+interference block $-\gamma R_\ell R_\ell^H=U_\ell\Lambda_\ell U_\ell^H$ once
+per candidate; a user served by station $s$ reuses $\Lambda_\ell$ for every
+$\ell\ne s$ via a single $K\times M$ projection $(Q_\ell U_\ell)^H\hat h_\ell$
+and diagonalizes only the $K\times K$ serving-station block
+$(1+\gamma)z_uz_u^H-\gamma R_sR_s^H$. Unlike TR-Block, CM1 and CM2 require no
+antenna-partition prior and operate identically on dense cooperative or
+block-diagonal precoders.
+\end{itemize}

@@ -1,0 +1,193 @@
+\section{Curvature-summary certificates}
+\label{sec:curvature-moments}
+In~\eqref{eq:quadratic-margin}, a single perturbation $e$ drives both the
+linear gradient coupling $2\operatorname{Re}(e^Hg)$ and the quadratic term
+$e^HAe$. While $\kappa=\|g\|$ measures total gradient norm, how $g$
+distributes across the eigenspace of $A$ determines which directional
+curvatures govern the worst-case margin. In the trust-region dual, this
+distribution enters through a Stieltjes resolvent quadratic form; compressing
+that form via its low-order moments along $g$ yields fast, reusable lower
+certificates.
+
+\subsection{Trust-region dual foundation}
+For $r>0$, any multiplier $\mu\ge0$ with $A+\mu I\succ0$ yields the
+Lagrangian dual lower value
+\begin{equation}
+ D_{\rm TR}(\mu)=c_q-\mu r^2-g^H(A+\mu I)^{-1}g.
+ \label{eq:curvature-dual}
+\end{equation}
+With full geometry, maximizing the dual over $\mu\ge0$ with
+$A+\mu I\succeq0$ attains $q^*(r)$ exactly
+\citep{MoreSorensen1983,Rendl1997TrustRegion,Fortin2004TrustRegion}.
+At a singular $A+\mu I$ with $g\in\operatorname{range}(A+\mu I)$,
+the dual value uses the Moore--Penrose pseudoinverse in
+\eqref{eq:curvature-dual}. If $g$ lies outside this range, the
+Lagrangian infimum is $-\infty$.
+
+Fix a shift $\ell_0\ge\gamma\beta_0^2$ and parameterize $\mu=\ell_0+\vartheta$
+with $\vartheta>0$. Because $-\gamma\beta_0^2 I\preceq A\preceq pI$, the
+shifted operator $A_+=A+\ell_0 I$ has spectrum in $[0,U_A]$ with
+$U_A=p+\ell_0>0$. Setting $G=\kappa^2=\|g\|^2$, write the shifted resolvent
+form in an orthonormal eigenbasis $\{(\lambda_i,g_i)\}$ of $A_+$ as
+\begin{equation}
+ \Phi(\vartheta)=g^H(A_++\vartheta I)^{-1}g
+ =\sum_i\frac{|g_i|^2}{\vartheta+\lambda_i}.
+ \label{eq:curvature-inverse-form}
+\end{equation}
+Any upper bound $F(\vartheta)\ge\Phi(\vartheta)$ produces a valid lower
+certificate
+\begin{equation}
+ q^*(r)\ge c_q-(\ell_0+\vartheta)r^2-F(\vartheta),
+ \label{eq:curvature-moment-certificate}
+\end{equation}
+with limiting values $c_q$ at $r=0$ and $c_q-\ell_0r^2$ when $g=0$.
+
+\subsection{Zero- and one-moment certificates}
+Using only total gradient energy $G$ on $[0,U_A]$, concentrating all mass at
+$\lambda=0$ gives $F_0(\vartheta)=G/\vartheta$; maximizing
+\eqref{eq:curvature-moment-certificate} at $\vartheta=\sqrt G/r$ recovers
+$c_q-\ell_0r^2-2r\kappa$, which reduces at $\ell_0=\gamma\beta_0^2$ to the
+isotropic quadratic bound $L_{\rm quad}$ in~\eqref{eq:quadratic-bound}.
+
+The one-moment state (CM1) retains the first shifted moment $M_1=g^HA_+g$.
+Bounding $f(\lambda)=(\vartheta+\lambda)^{-1}$ on $[0,U_A]$ by its endpoint
+secant $f(\lambda)\le(1-\lambda/U_A)f(0)+(\lambda/U_A)f(U_A)$ and summing
+against $|g_i|^2$ yields the two-node Gauss--Lobatto upper bound
+\citep{GolubMeurant1994,LiSraJegelka2016}
+\begin{equation}
+ \Phi(\vartheta)\le F_1(\vartheta)=
+ \frac{G-M_1/U_A}{\vartheta}+\frac{M_1/U_A}{\vartheta+U_A},
+ \label{eq:one-moment-upper}
+\end{equation}
+where $0\le M_1\le U_AG$ and $F_1(\vartheta)\le F_0(\vartheta)$ for all
+$\vartheta>0$. For $G>0$, $M_1/G$ is the $g$-weighted mean shifted curvature,
+splitting spectral mass between $0$ and $U_A$.
+
+\subsection{Two-moment refinement}
+The two-moment state (CM2) records both the first and second shifted moments
+\begin{equation}
+ M_1=g^HA_+g,\qquad M_2=\|A_+g\|^2,
+ \label{eq:curvature-moment-summary}
+\end{equation}
+capturing the $g$-weighted mean $M_1/G$ and variance $M_2/G-(M_1/G)^2$ for
+$G>0$. Evaluating the two-node left Gauss--Radau rule anchored at $\lambda=0$
+\citep{GolubMeurant1994,Bai1996LargeScale,LiSraJegelka2016} tightens the
+interior pole from $U_A$ to $M_2/M_1$.
+
+\begin{proposition}[Two-moment lower certificate]
+\label{prop:curvature-moment-certificate}
+Under $\ell_0\ge\gamma\beta_0^2$, for every $\vartheta>0$ and $M_1>0$,
+\eqref{eq:curvature-moment-certificate} is a valid lower certificate with
+\begin{equation}
+ F_2(\vartheta)=\frac{1}{\vartheta}
+ \left(G-\frac{M_1^2}{\vartheta M_1+M_2}\right),
+ \label{eq:curvature-resolvent-upper}
+\end{equation}
+and $F_2=F_0$ when $M_1=0$. At every common $(\ell_0,\vartheta)$ in real
+arithmetic, $\Phi(\vartheta)\le F_2(\vartheta)\le F_1(\vartheta)\le
+F_0(\vartheta)$.
+\end{proposition}
+\begin{proof}
+For $M_1>0$, the weights $w_i=\lambda_i|g_i|^2/M_1$ form a probability
+distribution with mean $z_m=M_2/M_1\in(0,U_A]$. Convexity of $f$ and
+Jensen's inequality yield $\sum_i w_if(\lambda_i)\ge f(z_m)$; substituting
+$\vartheta(\vartheta+\lambda_i)^{-1}=1-\lambda_i(\vartheta+\lambda_i)^{-1}$
+gives $\Phi\le(G-M_1/(\vartheta+z_m))/\vartheta=F_2$. Since $z_m\le U_A$,
+$F_2\le F_1\le F_0$; when $M_1=0$, $A_+\succeq0$ implies $A_+g=0$ and all
+three bounds coincide.
+\end{proof}
+
+Strict improvement $F_2(\vartheta)<F_1(\vartheta)$ holds whenever $M_1>0$ and
+$M_2/M_1<U_A$, and equality $\Phi=F_2$ holds when $M_1=0$ or all positive
+eigenvalue components of $g$ share a single eigenvalue.
+
+\paragraph{Sharpness over spectral-measure classes.}
+Fix $(c_q,\ell_0,r,U_A)$ and let $\mathcal M_k$ denote all finite nonnegative
+measures $\nu$ on $[0,U_A]$ matching mass $G$ and moments $M_1,\ldots,M_k$
+for $k\in\{0,1,2\}$. Define
+$\Phi_\nu(\vartheta)=\int(\vartheta+\lambda)^{-1}\,d\nu(\lambda)$ and
+$P_\nu(\vartheta)=\vartheta r^2+\Phi_\nu(\vartheta)$.
+
+\begin{theorem}[Sharp moment-class penalty]
+\label{cor:moment-class-sharpness}
+For any nonempty $\mathcal M_k$ with $k\in\{0,1,2\}$, a single extremal
+measure $\nu_k^*\in\mathcal M_k$ attains
+$\sup_{\nu\in\mathcal M_k}\Phi_\nu(\vartheta)=F_k(\vartheta)$ simultaneously
+for all $\vartheta>0$. Consequently,
+\begin{equation}
+\begin{aligned}
+\sup_{\nu\in\mathcal M_k}\inf_{\vartheta>0}P_\nu(\vartheta)
+&=\inf_{\vartheta>0}\sup_{\nu\in\mathcal M_k}P_\nu(\vartheta)\\
+&=\inf_{\vartheta>0}\{\vartheta r^2+F_k(\vartheta)\}.
+\end{aligned}
+\label{eq:moment-class-minimax}
+\end{equation}
+\end{theorem}\medskip
+The proof constructs $\nu_0^*=G\delta_0$, $\nu_1^*=(G-M_1/U_A)\delta_0+
+(M_1/U_A)\delta_{U_A}$, and $\nu_2^*=(G-W)\delta_0+W\delta_z$ with
+$W=M_1^2/M_2$ and $z=M_2/M_1$ explicitly (Appendix~\ref{app:moment-class-proof}).
+Subtracting~\eqref{eq:moment-class-minimax} from $c_q-\ell_0r^2$ gives the
+tightest uniform shift-restricted margin bound achievable from $(G,M_1,\ldots,
+M_k)$ on $[0,U_A]$, so no certification rule based only on
+$(G,M_1,\ldots,M_k)$ can be uniformly tighter at a common admissible shift.
+If the unrestricted trust-region optimizer satisfies $\mu^*\ge\ell_0$,
+restricting $\mu>\ell_0$ incurs zero duality loss; if $\mu^*<\ell_0$,
+$D_{\rm TR}'(\mu)=\|(A+\mu I)^{-1}g\|^2-r^2\ge-r^2$ bounds the shift loss by
+at most $(\ell_0-\mu^*)r^2$, illustrated by Eq.~\eqref{eq:shift-loss-example}.
+
+\subsection{Query evaluation and construction cost}
+Both CM1 and CM2 share the two-pole kernel $(G-W)/\vartheta+W/(\vartheta+z)$,
+with $(W,z)=(M_1/U_A,U_A)$ for CM1 and $(W,z)=(M_1^2/M_2,M_2/M_1)$ for CM2
+when $M_1>0$ ($W=0$ reduces to $F_0$). Substituting $\vartheta=d/r$ for
+$r>0$ and $d>0$ yields
+\begin{equation}
+ L_d(r)=c_q-\ell_0r^2-dr
+        -\frac{(G-W)r}{d}-\frac{Wr}{d+zr}.
+ \label{eq:curvature-moment-nodes}
+\end{equation}
+Because every subtracted term in~\eqref{eq:curvature-moment-nodes} is
+nondecreasing in $r$, evaluating a fixed descriptor-dependent node set
+$\{d_j\}$ preserves the monotone positive-prefix property
+under~\eqref{eq:summary-threshold}. The continuous optimum is attained or,
+when the supremum occurs as $d\downarrow0$, approached in
+$[\sqrt{G-W},\sqrt G]$. The online kernel caches $33$ logarithmically
+spaced nodes over $[\max\{\sqrt{G-W},2^{-20}\sqrt G\},\sqrt G]$ when $W>0$,
+and a single node $d=\sqrt G$ when $W=0<G$.
+
+From $g=b(b^H\hat h)-\gamma C(C^H\hat h)$, CM1 evaluates
+\begin{equation}
+ M_1=|b^Hg|^2-\gamma\|C^Hg\|^2+\ell_0 G,
+ \label{eq:one-moment-construction}
+\end{equation}
+whereas CM2 forms $A_+g=b(b^Hg)-\gamma C(C^Hg)+\ell_0g$ to obtain
+$M_1=\operatorname{Re}(g^HA_+g)$ and $M_2=\|A_+g\|^2$. Given $\beta_0$,
+building $g$ and the moments requires $O(n(m+1))$ operations (one extra
+matrix--vector product $C(C^Hg)$ for CM2). When beams depend on the current
+channel estimate, computing $\beta_0$ from $C^HC$ adds $O(nm^2+m^3)$ without
+any $n\times(m+1)$ QR factorization; for fixed codebook beams across SINR
+targets, $\beta_0$ is reusable per candidate. Table~\ref{tab:rule-map}
+summarizes state and query complexity.
+
+\paragraph{Forward-error allowances and exact fallback.}
+Online evaluation in IEEE-754 \texttt{binary64} bounds the rounding of
+nominal inner products and operator applications using the uncancelled norms
+$\|b\|\|\hat h\|$ and $\|C\|_F\|\hat h\|$ \citep{Higham2002Accuracy}. These
+bounds yield a lower nominal margin $c_{\mathrm{lo}}$, an upper nominal band
+$c_{\mathrm{hi}}$, and directional moment allowances $(G_{\mathrm{up}},
+M_{1,\mathrm{lo}},M_{2,\mathrm{up}},U_{A,\mathrm{up}})$
+(Appendix~\ref{app:guarded-implementation}), and a candidate user passes when
+$L-\tau_s(r_{\mathrm{up}})-\Delta_{\mathrm{fp}}(r)>0$.
+The builder tags inputs for exact verification when an exponent-range
+check fails, an intermediate is nonfinite, or cancellation widens the
+nominal band beyond $10^{-6}\max\{|c_{\mathrm{lo}}|,\gamma\sigma^2,10^{-9}\}$.
+For a tagged state, \texttt{CheckUser} invokes the exact
+$\mathbb Q(\mathrm{i})$ rational witness verifier inside the timed query
+path (Algorithm~\ref{alg:curvature-first-return}).
+Appendix~\ref{app:guarded-implementation} details the forward-error allowances,
+and Supplementary Section~\ref{S-sub:s2-validation} reports exact-rational
+witness replays, gate-consistency checks, and adversarial range-cancellation
+suites.
+
+\input{sections/curvature_algorithm.tex}
+
+\input{sections/spectral_comparator.tex}

@@ -1,0 +1,40 @@
+{
+  "protocol_version": "V13-M8-N32-rerun-20261207",
+  "frozen_before_new_results": true,
+  "seeds": [8101,8102,8103,8104,8105,8106,8107,8108,8109,8110,8111,8112,8113,8114,8115,8116,8117,8118,8119,8120,8121,8122,8123,8124,8125,8126,8127,8128,8129,8130,8131,8132,8133,8134,8135,8136,8137,8138,8139,8140,8141,8142,8143,8144,8145,8146,8147,8148,8149,8150],
+  "benchmark_seed_count": 20,
+  "condition": "balanced_normalized_Rayleigh",
+  "noise_power": 0.05,
+  "cross_cell_scale": 0.5,
+  "per_station_power": 1.0,
+  "RZF_regularization": 0.1,
+  "phase_values": ["1", "j", "-1", "-j"],
+  "beam_types": ["MRT", "RZF"],
+  "generation": "CN innovations: G and direct d per-entry variance 1/M; RIS-user f per-entry variance 1/N. First phase all ones; remaining phase configurations from a separate deterministic seed stream (offset 170000). Candidate pools are nested prefixes of the same 64 phase configurations; channels never depend on requested pool size. Cross-cell scale .5; own block 1. All links normalized; no path-loss or calibrated stochastic coverage claim.",
+  "phase_seed_offset": 170000,
+  "base_network": {"L":2,"M":8,"K":2,"N":32,"P":12},
+  "confirmation": {"gammas":[0.5,1.0,2.0],"rho_step":0.005,"rho_max":1.0,"gates":[0.06,0.15,0.30],"methods":["Q_old","Q_G","Q_GH","L_quad","Q_GK","Q_GHK"],"theta_cells":1024,"exact_root_bracket":0.00001},
+  "scale": {
+    "gammas":[0.5,2.0],"rhos":[0.15,0.30],"theta_cells":1024,
+    "points":[
+      {"name":"base","L":2,"M":8,"K":2,"N":32,"P":12},
+      {"name":"antennas16","L":2,"M":16,"K":2,"N":16,"P":12},
+      {"name":"cells4","L":4,"M":4,"K":2,"N":16,"P":12},
+      {"name":"pool48","L":2,"M":4,"K":2,"N":16,"P":48},
+      {"name":"pool128","L":2,"M":4,"K":2,"N":16,"P":128}
+    ]
+  },
+  "timing": {
+    "gammas":[0.5,1.0,2.0],"query_counts":[1,10,100],"distinct_rhos":{"start":0.005,"stop":0.5,"count":100,"permutation_seed":2026102911},
+    "repetitions":7,"order_seed":2026102912,"warmup_seeds":1,"theta_cells":1024,
+    "pipelines":["cached_TR","Lquad_TR","Lquad_QG_TR"],
+    "cache_policy":"Eager per-user exact cache plus each method's required scalar descriptors. Each pipeline independently builds from identical raw b,h,C. H and summary-only threshold metadata are included. No six-scalar cost charged to pure TR when only four threshold scalars are needed. Root caches and answer memoization excluded in this independent online-query workload and separately assessed by the radius-selection workload.",
+    "nominal_precheck":"For each visited user and current r, q_nominal < -tau_s(r) is a negative feasible witness and rejects without a TR call; the identical precheck applies to every pipeline.",
+    "decision":"Accept LB>tau_s, reject a feasible-witness UB<-tau_s, otherwise unresolved. Same low-rank sign-stopped TR routine and per-user increasing-index early stop. All candidates classified; no candidate-level stop.",
+    "radius_selection":"Seven interleaved repetitions: exact per-user root brackets built once and reused over the grid; compare total build+root+selection time and root-cache lookup separately with Lquad and GK grid-radius selection. Different returned guarantee strengths are reported beside costs; no same-quality speedup inferred."
+  },
+  "numerics":{"TR_value_relative_tolerance":1e-12,"TR_max_iterations":200,"acceptance":"summary_clients.tau_summary","floating_point":"guarded float64, no directed rounding","BLAS_threads":1},
+  "statistics":{"unit":"independent channel seed; all candidates/users/gamma/radius/technical repetitions clustered","bootstrap_replicates":4000,"bootstrap_seed":2026102913,"confidence":0.95,"primary":"new-seed mean GK-minus-Lquad best certified relative radius, balanced gamma .5","secondary":"gamma1/2, deployment gates, oracle retention/regret, H increment, timing and scale","timing":"per-seed median over seven technical repetitions; paired seed-bootstrap ratios of total-time means and paired log-ratio geometric means","zero_gain":"all-zero bootstrap intervals describe this finite sample; report independent-seed event count and one-sided exact binomial upper bound when count=0","stopping":"fixed seed and configuration counts, no extension or tuning based on signs or significance"},
+  "historical_comparison":"V6.9 seeds6101-6120 and all three channel conditions remain unchanged; new balanced confirmation is reported separately, not silently pooled.",
+  "output_policy":"Each stage writes explicit running/partial/complete status and per-seed checkpoints. Failed checks stop that stage; unrun configurations remain unrun. Historical outputs never overwritten."
+}

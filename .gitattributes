@@ -1,0 +1,13 @@
+# Preserve the exact bytes used for the archived input hashes.
+/experiments/** -text
+/results_v13_m8_n32_20261207/** -text
+/results_v14_gamma1_20261207/** -text
+*.pdf binary
+*.png binary
+*.eps -text
+*.sh text eol=lf
+*.tex text eol=lf
+*.sty text eol=lf
+*.bib text eol=lf
+*.bst text eol=lf
+*.aux text eol=lf

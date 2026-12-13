@@ -1,0 +1,268 @@
+[
+  {
+    "method": "CM1",
+    "case": "cancelled desired dot product",
+    "rho": 0.0,
+    "fallback": true,
+    "accepted": false
+  },
+  {
+    "method": "CM1",
+    "case": "cancelled desired dot product",
+    "rho": 7.888609052210118e-31,
+    "fallback": true,
+    "accepted": false
+  },
+  {
+    "method": "CM1",
+    "case": "interference norm underflow with cancelled dot product",
+    "rho": 0.0,
+    "fallback": true,
+    "accepted": false
+  },
+  {
+    "method": "CM1",
+    "case": "interference norm underflow with cancelled dot product",
+    "rho": 2.913414348125081e-157,
+    "fallback": true,
+    "accepted": false
+  },
+  {
+    "method": "CM1",
+    "case": "interference norm underflow only",
+    "rho": 0.0,
+    "fallback": true,
+    "accepted": true
+  },
+  {
+    "method": "CM1",
+    "case": "interference norm underflow only",
+    "rho": 0.1,
+    "fallback": true,
+    "accepted": true
+  },
+  {
+    "method": "CM1",
+    "case": "beam scale overflow in float moment",
+    "rho": 0.0,
+    "fallback": true,
+    "accepted": true
+  },
+  {
+    "method": "CM1",
+    "case": "beam scale overflow in float moment",
+    "rho": 0.1,
+    "fallback": true,
+    "accepted": true
+  },
+  {
+    "method": "CM1",
+    "case": "nonzero beam whose norm underflows",
+    "rho": 0.0,
+    "fallback": true,
+    "accepted": true
+  },
+  {
+    "method": "CM1",
+    "case": "nonzero beam whose norm underflows",
+    "rho": 0.1,
+    "fallback": true,
+    "accepted": true
+  },
+  {
+    "method": "CM1",
+    "case": "nonzero channel whose norm underflows",
+    "rho": 0.0,
+    "fallback": true,
+    "accepted": false
+  },
+  {
+    "method": "CM1",
+    "case": "nonzero channel whose norm underflows",
+    "rho": 0.1,
+    "fallback": true,
+    "accepted": false
+  },
+  {
+    "method": "CM1",
+    "case": "zero channel stays on float path",
+    "rho": 0.0,
+    "fallback": false,
+    "accepted": false
+  },
+  {
+    "method": "CM1",
+    "case": "zero channel stays on float path",
+    "rho": 0.1,
+    "fallback": false,
+    "accepted": false
+  },
+  {
+    "method": "CM1",
+    "case": "zero channel stays on float path",
+    "rho": 1.0,
+    "fallback": false,
+    "accepted": false
+  },
+  {
+    "method": "CM1",
+    "case": "ordinary float state, extreme queries",
+    "rho": 5e-324,
+    "fallback": false,
+    "accepted": true
+  },
+  {
+    "method": "CM1",
+    "case": "ordinary float state, extreme queries",
+    "rho": 0.1,
+    "fallback": false,
+    "accepted": true
+  },
+  {
+    "method": "CM1",
+    "case": "ordinary float state, extreme queries",
+    "rho": 1.0,
+    "fallback": false,
+    "accepted": false
+  },
+  {
+    "method": "CM1",
+    "case": "ordinary float state, extreme queries",
+    "rho": 1.7976931348623157e+308,
+    "fallback": false,
+    "accepted": false
+  },
+  {
+    "method": "CM2",
+    "case": "cancelled desired dot product",
+    "rho": 0.0,
+    "fallback": true,
+    "accepted": false
+  },
+  {
+    "method": "CM2",
+    "case": "cancelled desired dot product",
+    "rho": 7.888609052210118e-31,
+    "fallback": true,
+    "accepted": false
+  },
+  {
+    "method": "CM2",
+    "case": "interference norm underflow with cancelled dot product",
+    "rho": 0.0,
+    "fallback": true,
+    "accepted": false
+  },
+  {
+    "method": "CM2",
+    "case": "interference norm underflow with cancelled dot product",
+    "rho": 2.913414348125081e-157,
+    "fallback": true,
+    "accepted": false
+  },
+  {
+    "method": "CM2",
+    "case": "interference norm underflow only",
+    "rho": 0.0,
+    "fallback": true,
+    "accepted": true
+  },
+  {
+    "method": "CM2",
+    "case": "interference norm underflow only",
+    "rho": 0.1,
+    "fallback": true,
+    "accepted": true
+  },
+  {
+    "method": "CM2",
+    "case": "beam scale overflow in float moment",
+    "rho": 0.0,
+    "fallback": true,
+    "accepted": true
+  },
+  {
+    "method": "CM2",
+    "case": "beam scale overflow in float moment",
+    "rho": 0.1,
+    "fallback": true,
+    "accepted": true
+  },
+  {
+    "method": "CM2",
+    "case": "nonzero beam whose norm underflows",
+    "rho": 0.0,
+    "fallback": true,
+    "accepted": true
+  },
+  {
+    "method": "CM2",
+    "case": "nonzero beam whose norm underflows",
+    "rho": 0.1,
+    "fallback": true,
+    "accepted": true
+  },
+  {
+    "method": "CM2",
+    "case": "nonzero channel whose norm underflows",
+    "rho": 0.0,
+    "fallback": true,
+    "accepted": false
+  },
+  {
+    "method": "CM2",
+    "case": "nonzero channel whose norm underflows",
+    "rho": 0.1,
+    "fallback": true,
+    "accepted": false
+  },
+  {
+    "method": "CM2",
+    "case": "zero channel stays on float path",
+    "rho": 0.0,
+    "fallback": false,
+    "accepted": false
+  },
+  {
+    "method": "CM2",
+    "case": "zero channel stays on float path",
+    "rho": 0.1,
+    "fallback": false,
+    "accepted": false
+  },
+  {
+    "method": "CM2",
+    "case": "zero channel stays on float path",
+    "rho": 1.0,
+    "fallback": false,
+    "accepted": false
+  },
+  {
+    "method": "CM2",
+    "case": "ordinary float state, extreme queries",
+    "rho": 5e-324,
+    "fallback": false,
+    "accepted": true
+  },
+  {
+    "method": "CM2",
+    "case": "ordinary float state, extreme queries",
+    "rho": 0.1,
+    "fallback": false,
+    "accepted": true
+  },
+  {
+    "method": "CM2",
+    "case": "ordinary float state, extreme queries",
+    "rho": 1.0,
+    "fallback": false,
+    "accepted": false
+  },
+  {
+    "method": "CM2",
+    "case": "ordinary float state, extreme queries",
+    "rho": 1.7976931348623157e+308,
+    "fallback": false,
+    "accepted": false
+  }
+]

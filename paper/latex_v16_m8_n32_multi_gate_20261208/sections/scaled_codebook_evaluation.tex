@@ -1,0 +1,32 @@
+\subsection{Operating conditions, scaling, and channel-law sensitivity}
+\label{sec:scaled-codebook}
+At the primary gate $(\gamma,\rho)=(1,0.30)$, each enlarged RIS codebook
+has 24 available pools. Under a $1$~ms cold budget, CM1 delivers 21
+pools at both the 64- and 128-element sizes. CM2 delivers 21 and 19,
+TR-Fast delivers 13 and zero, TR-Shared delivers 19 and 16, and
+TR-Block delivers 18 and 17. The four pointwise paired intervals for
+CM2 versus TR-Shared and TR-Block all include zero at this gate.
+
+At $(\gamma,\rho)=(2,0.20)$ and the same $1$~ms cold budget, CM2
+delivers $16/24$ and $13/24$ pools at the two sizes, compared with
+$11/24$ and $7/24$ for TR-Shared and $9/24$ and $5/24$ for TR-Block.
+The corresponding CM2 gains over TR-Shared are $20.83$ percentage
+points (95\% paired interval $[4.17,37.50]$) at 64 elements and $25.00$
+($[8.33,41.67]$) at 128 elements. The gains over TR-Block are $29.17$
+($[12.50,45.83]$) and $33.33$ ($[16.67,54.17]$). These are pointwise
+intervals on seven-run median delivery, using 24 paired pools
+per size. Supplementary Table~\ref{S-tab:scaled-block} reports the
+cold and warm P95 latencies for both gates.
+
+\input{tables/table_channel_laws.tex}
+
+Across 20 seeds per channel law, CM2 raises the mean best certified radius
+over GK-D by $0.04275$ [$0.03925$, $0.04650$] in balanced Rayleigh fading,
+$0.02150$ [$0.01800$, $0.02500$] under stronger cross-cell coupling, and
+$0.02750$ [$0.02325$, $0.03250$] under spatially correlated Rician fading
+(Table~\ref{tab:channel-laws}). The Rician model uses
+$R_d[i,j]=0.7^{|i-j|}$ and an RIS Rician factor of 3
+\citep{Zhi2023TwoTimescale}. In the stronger-coupling condition
+($\chi_{j,u}=0.9$), all methods, including TR-Fast, have zero coverage at
+$\rho=0.30$. The radius gain in this condition occurs below the requested
+radius.

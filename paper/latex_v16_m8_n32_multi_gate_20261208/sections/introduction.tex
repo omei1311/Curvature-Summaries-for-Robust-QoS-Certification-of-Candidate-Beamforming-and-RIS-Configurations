@@ -1,0 +1,70 @@
+\section{Introduction}
+\label{sec:introduction}
+Beam training, discrete codebooks, and two-timescale transmission supply
+finite pools of candidate beamforming and reconfigurable intelligent surface
+(RIS) configurations
+\citep{Cheng2013Codebook,Zhi2023TwoTimescale,Cheng2024RISBeamTraining}.
+Pilot overhead, quantized RIS responses, and channel estimation errors
+directly affect codeword selection and link reliability
+\citep{Ganesan2024Codebook,Laue2025BeamTraining}, while joint conic or
+alternating solvers for active and passive beams under imperfect channel
+state information (CSI)
+\citep{Zhou2020Cascaded,Gao2024MulticellRIS,Wu2025DiscretePhaseIRS} are too
+expensive to run inside sub-millisecond scheduling loops. An online
+controller instead faces a focused certification problem: given candidate
+beams, RIS phases, and estimated channels, decide within a strict latency
+budget---comparable to the $0.25$--$0.5$~ms nominal slot durations under
+$60$ and $30$~kHz 5G New Radio (NR) subcarrier spacings
+\citep{Parkvall2017NR}---whether every user's quality-of-service (QoS) target
+holds over a CSI error ball, or rank candidates by their certified radii.
+
+Representing each user's worst-case margin trades state-preparation cost
+against certificate tightness. Full channel and beam arrays define an exact
+quadratic trust-region subproblem
+\citep{Zheng2008EllipsoidalMIMO,Fortin2004TrustRegion}: cached spectral
+states answer repeated radius queries rapidly, yet even sharing candidate
+QR factorizations or per-station interference spectra across co-scheduled
+users leaves subspace compression and eigendecomposition on the cold query
+path. Conversely, compressing the interference operator to target-independent
+spectral gains replaces per-user subspace factorizations with a few scalar
+gains, but discarding how the nominal
+margin gradient aligns with interference eigendirections incurs substantial
+conservatism under cross-cell coupling or spatial correlation.
+
+For identical channel and beam arrays under a common acceptance threshold,
+we organize fixed-configuration QoS certification as a family of reusable
+summary states, isolating how much local curvature information governs
+certificate tightness and how state construction shapes deadline-constrained
+delivery:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{3pt}
+\item \textbf{Reusable curvature-moment states and guarded evaluation.}
+Applying classical two-node Gauss--Lobatto and left Gauss--Radau quadrature
+\citep{GolubMeurant1994,Bai1996LargeScale,LiSraJegelka2016} to the shifted
+trust-region resolvent yields target-specific scalar states (CM1, CM2) built
+solely from matrix--vector products given the common spectral gain
+$\beta_0$, whose bounds attain the sharp minimax penalty
+over each relaxed spectral-measure class
+(Theorem~\ref{cor:moment-class-sharpness}). Online evaluation pairs
+uncancelled-norm \texttt{binary64} forward error bounds
+\citep{Higham2002Accuracy} with an automatic exact-rational
+$\mathbb Q(\mathrm{i})$ fallback for tagged range or cancellation cases inside
+the timed query path.
+\item \textbf{Theoretical boundary and empirical scope of pure spectral envelopes.}
+Using norm-preserving completion \citep{Davis1982Dilation}, we prove that a
+three-gain direction-wise envelope attains the exact six-summary class
+infimum at a fixed absolute radius over unrestricted nominal channels
+(Theorem~\ref{thm:six-scalar-infimum}). Fixed-norm slices and a comparison
+with the two-gain envelope of \citet{Weber2022NISQ} clarify the information
+conditions of that result. The moment-order ablation isolates the
+effect of retaining first- and second-order curvature information.
+\item \textbf{Tightness--delivery tradeoff.}
+CM2 certifies radii close to the full-geometry reference and expands
+candidate coverage relative to GK-D at both reported base-network targets.
+Common-node ablations isolate the dominant first-moment gain and the
+incremental coverage from retaining the second moment. At the primary target,
+CM1 delivers more pools than CM2 at $0.25$ and $0.5$~ms cold budgets.
+Paired timing against per-user, candidate-shared, and station-block QR on two
+100-pool cohorts and two larger RIS codebooks shows how delivery varies with
+the available budget. The equal-workload controls quantify the cost of
+constructing each state and the cost of querying it once cached.
+\end{enumerate}

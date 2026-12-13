@@ -1,0 +1,20 @@
+{
+  "network": {
+    "L": 2,
+    "M": 8,
+    "K": 2,
+    "N": 32,
+    "P": 12
+  },
+  "user_targets": 7200,
+  "statuses": {
+    "bracketed": 7096,
+    "nominal_infeasible": 104
+  },
+  "width_met": 7200,
+  "max_width": 7.62939453125e-06,
+  "endpoint_beyond_lower": {
+    "SQ_dir": 0,
+    "GK_dir": 0
+  }
+}

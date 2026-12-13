@@ -1,0 +1,51 @@
+\documentclass[twoside,twocolumn]{article}
+\usepackage{xr-hyper}
+\usepackage{eittee-review}
+\externaldocument[M-]{crossrefs/main}[main.pdf]
+\setcitestyle{authoryear,round,semicolon}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+\renewcommand{\thecorollary}{S\arabic{corollary}}
+\addto{\captionsenglish}{\renewcommand{\figurename}{Fig.}}
+\input{sections/manuscript_title.tex}
+\title{\ManuscriptTitle}
+\abstract{This supplement reports the semidefinite reference audit,
+radius-bracket and angular-resolution checks, the code-correspondence
+mapping, and exact $\mathbb Q(\mathrm{i})$ witness verification. It
+reports moment ablation, selected-candidate performance, and
+equal-workload timing at the secondary SINR target, first-return counts
+and tail latencies across the base and enlarged codebooks, and the
+Weber-envelope and multiplier-grid controls. It also gives the complete
+matching-sequence and finite-attainment proofs for
+Theorem~\ref{M-thm:six-scalar-infimum}, a fixed-norm slice example, the
+\citet{Weber2022NISQ} correspondence, and the angular-cell and
+positive-prefix proofs. References without an S prefix refer to the main
+manuscript.}
+\keywords{curvature moments; spectral compatibility; robust QoS certification}
+\author{Anonymous author(s)}
+\affil{Author information blinded for double-blinded peer review}
+\shortauthor{Anonymous}
+\articleType{Supplementary Material}
+\renewcommand{\reviewheading}{Supplementary material / Anonymous}
+\doi{}
+\clc{}
+\hypersetup{pdftitle={\ManuscriptTitle},pdfsubject={Anonymous supplementary material},pdfauthor={}}
+\begin{document}
+\raggedbottom
+\maketitle
+\input{sections/supplement_notation.tex}
+\input{sections/numerical_validation.tex}
+\input{sections/supplement_curvature_checks.tex}
+\input{sections/supplement_matched_controls.tex}
+\input{tables/table_evaluation_cohorts.tex}
+\input{sections/spectral_appendix.tex}
+\input{sections/supplement_direction.tex}
+\FloatBarrier
+\bibliographystyle{eittee-review}
+\bibliography{references}
+\end{document}

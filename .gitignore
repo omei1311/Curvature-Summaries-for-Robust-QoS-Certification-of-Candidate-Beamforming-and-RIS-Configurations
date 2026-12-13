@@ -1,0 +1,45 @@
+# Local environments and generated files
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.chart-data-*/
+tmp/
+*.log
+.cache/
+paper/*/build/
+# Local notes, superseded drafts and delivery bundles
+/docs/review_*/
+/docs/_v613_extract/
+/docs/guard_review_closeout_*/
+/docs/v68_environment/
+/docs/V13*/
+/docs/论文*
+/docs/EITEE_current_pdf_review_*
+/New_EITEE/
+/output/
+/logs/
+/paper/latex_*/
+!/paper/latex_v16_m8_n32_multi_gate_20261208/
+/paper/*.docx
+/paper/*v6*
+/paper/*v61*
+/paper/*v69*
+/paper/historical_tables*
+/reproductions/
+# Old timing sessions, redundant graphics and private logs
+/results_v13_m8_n32_20261207/independent_replay/
+/results_v13_m8_n32_20261207/timing/pre_guard*
+/results_v13_m8_n32_20261207/legacy*
+/results_v13_m8_n32_20261207/**/rational_witnesses.csv
+/results_v13_m8_n32_20261207/README.md
+/results_v13_m8_n32_20261207/SHA256.json
+/results_v13_m8_n32_20261207/**/*.pdf
+/results_v13_m8_n32_20261207/**/*.png
+/results_v13_m8_n32_20261207/**/*.tex
+/results_v636_channel_laws/
+/results_guard_review_checks_20261124/
+/results_moment_class_sharpness_20261124/

@@ -1,0 +1,141 @@
+\section{Code correspondence, rational audits, and multiplier diagnostics}
+\label{sup:curvature-checks}
+
+\subsection{Code correspondence}
+\label{sup:guarded-implementation}
+Main-text Algorithm~\ref{M-alg:curvature-first-return},
+Section~\ref{M-sec:spectral-comparators}, and
+Appendix~\ref{M-app:guarded-implementation} specify the aggregate range
+check, the uncancelled-norm \texttt{binary64} allowances
+\eqref{M-eq:s2-allowance-scale}--\eqref{M-eq:s2-fp-margin}, automatic
+$\mathbb Q(\mathrm{i})$ fallback, 33-node query kernel, and the
+TR-Shared and TR-Block full-geometry baselines. Table~\ref{tab:guard-code}
+maps each module and entry point in
+\nolinkurl{QoS_Certification_Reproducibility.zip}; the eight-antenna,
+32-element delivery \nolinkurl{V13_M8_N32_20261207.zip} ships every module
+that differs from that archive under \nolinkurl{source_overrides/}.
+The $\gamma=1$ ablation and equal-workload scripts and records are
+provided in \nolinkurl{V15_Gamma1_Extension_20261207.zip}.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Code correspondence for the certification rules and reported
+experiments. Paths are relative to
+\nolinkurl{QoS_Certification_Reproducibility.zip}, overlaid with the
+modified modules under \nolinkurl{source_overrides/} in
+\nolinkurl{V13_M8_N32_20261207.zip} for the eight-antenna, 32-element
+records. CM1 and CM2 share the
+forward-guarded query kernel and $\mathbb Q(\mathrm{i})$ fallback.}
+\label{tab:guard-code}
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Operation & Archived implementation & Experiment entry point \\
+\midrule
+CM2 state, forward guard, and fallback &
+\nolinkurl{results_v631_curvature_moments/curvature.py}:
+\texttt{ctx\_raw}, \texttt{threshold\_and\_guard},
+\texttt{is\_certified}, \texttt{grid\_endpoint} &
+\nolinkurl{results_v633_fresh_validation/run_fresh_benchmark.py}
+and \nolinkurl{results_shared_qr/shared_qr_benchmark.py} \\
+CM1 state &
+\nolinkurl{results_v635_one_moment/one_moment.py}:
+\texttt{prepare\_raw}, \texttt{audit\_secant} &
+\nolinkurl{results_v635_one_moment/run_one_moment.py}
+and \nolinkurl{results_shared_qr/shared_qr_benchmark.py} \\
+TR-Shared and TR-Block baselines &
+\nolinkurl{results_shared_qr/shared_tr.py} and
+\nolinkurl{results_shared_qr/block_tr.py} with
+\nolinkurl{results_v631_curvature_moments/fast_tr_control.py} &
+\nolinkurl{results_shared_qr/shared_qr_benchmark.py}
+(two-cell and scaled cohorts) \\
+First-return timing &
+\nolinkurl{results_shared_qr/shared_qr_summarize.py},
+\nolinkurl{plot_shared_qr_deadlines.py} &
+\nolinkurl{run_timing.py} \\
+Reference and spectral validation &
+\nolinkurl{certification_v611.py} (\texttt{exact\_radius}),
+\nolinkurl{sdp_baseline_v2.py}, and \nolinkurl{experiments_v41.py} &
+\nolinkurl{run_m8_reference_checks.py} and its three archived
+\nolinkurl{reference/} batches \\
+Common-node and equal-workload checks &
+\nolinkurl{run_ablation.py} and \nolinkurl{run_fixed_workload_gamma1.py} &
+\nolinkurl{V15_Gamma1_Extension_20261207.zip} and the frozen
+$\gamma=0.5$ records in \nolinkurl{static/moment_ablation/} and
+\nolinkurl{timing/guarded_equal_workload/} \\
+Channel-law and range checks &
+\nolinkurl{results_v631_curvature_moments/witness_audit.py} and shared
+curvature modules &
+\nolinkurl{results_v636_channel_laws/run_channel_laws.py} and
+\nolinkurl{results_witness_replay/range_regressions.py} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Exact rational witness, cancellation, and moment-class audits}
+\label{sub:s2-validation}
+\begingroup\raggedright
+\texttt{prepare\_witness} in
+\nolinkurl{results_v631_curvature_moments/witness_audit.py} converts
+$(b,C,\hat h,\gamma,\sigma^2,\rho)$, $\ell_0$, and $\vartheta>0$ to exact
+rationals over $\mathbb Q(\mathrm{i})$, certifies $\ell_0I-\gamma C^HC\succeq0$
+via exact Hermitian Schur complements, and recomputes $p,a^2,I_0^2,c_q,
+\|\hat h\|^2,G,M_1,M_2$ without rounding. \texttt{verify\_witness} evaluates
+$r^2=\rho^2\|\hat h\|^2$ exactly and checks that the rational lower margin
+exceeds a dyadic rational upper bound on $\tau_s(r)$. For CM1,
+\texttt{audit\_secant} substitutes $M_2=M_1(p+\ell_0)$ at exact cap
+$p+\ell_0$.\par\endgroup
+
+The independent replay confirms $115\,621$ archived positive witnesses in
+exact $\mathbb Q(\mathrm{i})$ arithmetic: $36\,812$ primary CM2, $4\,720$
+primary CM1, $36\,522$ static-replication CM2, and $18\,733$ CM1 and $18\,834$
+CM2 channel-law witnesses. The minimum exact slack across these records
+is $4.29\times10^{-8}$. The replay also reproduces all $50\,880$ recorded
+user grid endpoints and $96\,960$ fixed user-gate decisions, at the
+targets included in each source batch.
+
+In the separate timing-mask audit across all archived gates, the
+independent replay agrees with all $141\,312$ CM1/CM2 user decisions
+and $28\,416$ candidate decisions across the primary, confirmation,
+and two scaled cohorts. At the primary operating point
+$(\gamma,\rho)=(1,0.30)$ this includes $35\,328$ user decisions and
+$7\,104$ candidate decisions. The three full-geometry implementations
+agree on all $14\,208$ archived candidate gates. These audits are under
+\nolinkurl{independent_replay/} and \nolinkurl{timing/five_methods/} in
+\nolinkurl{V13_M8_N32_20261207.zip}.
+
+In addition to the formula-transcription and prefix checks in
+\nolinkurl{guard_boundary_checks.py}, the analytic regression suite
+\nolinkurl{results_witness_replay/range_regressions.py} verifies $38$
+cancellation and extreme-scale outcomes across CM1 and CM2---covering
+$\pm2^{54}$ inner-product cancellation, nonzero beam or interference arrays
+whose float norms underflow to zero, moment-construction overflow, and
+subnormal or unit-exceeding radius queries---checking both fallback tagging
+and certification decisions on every case.
+
+To cross-check Theorem~\ref{M-cor:moment-class-sharpness} and
+Appendix~\ref{M-app:moment-class-proof}, $600$ linear programs over a
+129-point support grid augmented by the extremal atoms across $40$ moment
+tuples, $k\in\{0,1,2\}$, and five multipliers give a maximum normalized
+inverse-form discrepancy of $2.36\times10^{-10}$ (moment residual
+$1.09\times10^{-12}$), and all $60$ exact-rational interior and boundary
+checks pass (\nolinkurl{moment_class_validation/}).
+
+\subsection{Dual-multiplier and discretization diagnostics}
+At the diagnostic gate $(\gamma,\rho)=(1,0.15)$, all $2\,880$ user instances
+in the three-channel-law archive satisfy $\mu^*\ge\ell_0$,
+where $\mu^*$ is the unrestricted trust-region multiplier.
+The static-replication information diagnostic at $(0.5,0.30)$ also finds
+no binding shift among its $4\,800$ user instances.
+
+An additional archive compares the unrestricted dual, the shifted dual,
+continuous optimization of the CM2 bound, and the 33-node query.
+The eight-antenna, 32-element static-replication cohort at $(2,0.15)$ and the
+64- and 128-element scaled cohorts at $(2,0.20)$ contribute $4\,800$,
+$3\,456$, and $4\,608$ user instances, respectively. The shift binds in
+none of these instances. The mean user-margin loss due to replacing
+continuous optimization with the 33-node grid is $4.42\times10^{-6}$,
+$3.70\times10^{-6}$, and $3.27\times10^{-6}$, respectively. The
+corresponding 95th percentiles are $1.54\times10^{-5}$,
+$1.20\times10^{-5}$, and $9.59\times10^{-6}$. These diagnostics use the
+archived per-user records under \nolinkurl{shift/} in
+\nolinkurl{V13_M8_N32_20261207.zip}.

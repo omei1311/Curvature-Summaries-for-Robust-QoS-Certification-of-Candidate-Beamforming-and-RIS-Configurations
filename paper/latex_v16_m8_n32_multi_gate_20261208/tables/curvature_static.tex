@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Static certification on the same 100 primary pools at the
+primary target $\gamma=1$ and the secondary target $\gamma=0.5$.
+The best radius in each pool uses the $0.005$ grid, with zero assigned
+to an unavailable pool. At $\rho=0.30$, candidate and pool counts have
+denominators $1\,200$ and $100$, respectively.}
+\label{tab:curvature-static}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+SINR target & GK-D & CM2 & TR-Fast\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Mean pool-best certified grid radius}}\\
+$\gamma=1$ & 0.34370 & 0.38140 & 0.38415\\
+$\gamma=0.5$ & 0.47090 & 0.52915 & 0.53235\\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{Certified candidates / available pools at $\rho=0.30$}}\\
+$\gamma=1$ & $368\,/\,87$ & $591\,/\,98$ & $598\,/\,100$\\
+$\gamma=0.5$ & $1\,065\,/\,100$ & $1\,135\,/\,100$ & $1\,136\,/\,100$\\
+\bottomrule
+\end{tabular}
+\end{table}

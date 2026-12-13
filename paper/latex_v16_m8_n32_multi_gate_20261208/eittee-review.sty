@@ -1,0 +1,67 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{eittee-review}[2026/11/07 Anonymous submission adapter]
+% The journal template supplies the two-column layout. The review
+% overlay uses the anonymous masthead and suppresses sample metadata.
+\RequirePackage{fitee}
+\RequirePackage[hidelinks,breaklinks=true]{hyperref}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{url}
+\RequirePackage{placeins}
+\RequirePackage{etoolbox}
+% Font accommodation only: uarial.sty's ua1 Type1 fonts were removed from
+% TeX Live for licensing reasons, so this toolchain silently drops the
+% sans family.  The official template's banner/headings font (embedded as
+% A030 in the journal's sample.pdf) is URW Nimbus Sans, i.e. the psnfss
+% family phv; loading helvet scaled like uarial's [scaled] option restores
+% exactly that font at the official size.
+\RequirePackage[scaled=.92]{helvet}
+% Toolchain accommodation only: the tectonic/xdvipdfmx pipeline used here
+% cannot embed the Illustrator EPS logo, so fitee.eps holds a 600-dpi raster PDF
+% rasterization rendered from the journal's own sample.pdf (the original
+% vector EPS ships unchanged in the submission archive as fitee-orig.eps).
+\DeclareGraphicsRule{.eps}{pdf}{.bb}{}
+\makeatletter
+\renewcommand{\ZUS@journal}{\textsc{ENGINEERING} Information Technology \& Electronic Engineering}
+\let\ZUS@issn\@empty
+\let\ZUS@homepage\@empty
+\let\ZUS@email\@empty
+\let\ZUS@label@doi\@empty
+\let\ZUS@label@clc\@empty
+\patchcmd{\@maketitle}
+  {\includegraphics[width=1.6cm,height=1.6cm]{fitee.eps}}
+  {\rule{0pt}{1.6cm}}{}{\PackageError{eittee-review}{Could not adapt sample logo}{}}
+\patchcmd{\@maketitle}
+  {{\setcounter{footnote}{-1}\footnote{\hspace{-20pt} \textcopyright \ {\scriptsize \ZUS@copyright}}}}
+  {}{}{\PackageError{eittee-review}{Could not suppress sample copyright}{}}
+\makeatother
+\newcommand{\reviewheading}{Anonymous manuscript / EITEE}
+\fancyhead[CE,CO]{\scriptsize\sf\slshape\reviewheading}
+\setlength{\emergencystretch}{1em}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\hhat}{\widehat h}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\QG}{Q_G}
+\newcommand{\QH}{Q_H}
+\newcommand{\Lq}{L_{\mathrm{quad}}}
+\newcommand{\GKr}{\mathrm{GK}}
+\newcommand{\GHr}{\mathrm{GH}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\hypersetup{pdfauthor={},pdfsubject={Anonymous research manuscript with separate proof supplement}}
+\endinput

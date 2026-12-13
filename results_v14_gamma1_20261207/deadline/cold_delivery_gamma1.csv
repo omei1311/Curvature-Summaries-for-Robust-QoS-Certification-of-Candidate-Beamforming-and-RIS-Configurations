@@ -1,0 +1,11 @@
+cohort,method,ms_0p1,ms_0p25,ms_0p5,ms_1p0,ms_2p0,ms_4p0
+primary,CM1,0,41,73,91,98,98
+primary,CM2,0,14,72,92,97,98
+primary,TR-Fast,0,0,29,74,93,99
+primary,TR-Shared,0,0,59,86,98,100
+primary,TR-Block,0,0,58,82,98,100
+confirmation,CM1,0,39,70,89,97,97
+confirmation,CM2,0,17,68,86,97,97
+confirmation,TR-Fast,0,0,34,70,88,97
+confirmation,TR-Shared,0,0,61,82,95,97
+confirmation,TR-Block,0,0,58,76,93,97

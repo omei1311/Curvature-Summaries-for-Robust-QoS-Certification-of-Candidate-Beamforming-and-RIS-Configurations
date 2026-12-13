@@ -1,0 +1,64 @@
+\relax
+\HyperFirstAtBeginDocument{}
+\newlabel{sec:introduction}{{1}{1}{Introduction}{section.1}{}}
+\newlabel{sec:related-work}{{2}{2}{Related work}{section.2}{}}
+\newlabel{sec:model}{{3}{3}{Problem formulation and certification state}{section.3}{}}
+\newlabel{eq:robust-margin}{{1}{3}{Fixed-configuration robust QoS}{equation.3.1}{}}
+\newlabel{eq:nominal-summaries}{{2}{3}{Fixed-configuration robust QoS}{equation.3.2}{}}
+\newlabel{eq:quadratic-margin}{{3}{3}{Fixed-configuration robust QoS}{equation.3.3}{}}
+\newlabel{eq:summary-threshold}{{4}{3}{Certification queries}{equation.3.4}{}}
+\newlabel{eq:pool-selection}{{5}{3}{Certification queries}{equation.3.5}{}}
+\newlabel{sec:error-calibration}{{3.4}{4}{Effective-channel error-ball calibration}{subsection.3.4}{}}
+\newlabel{eq:cascaded-radius}{{6}{4}{Effective-channel error-ball calibration}{equation.3.6}{}}
+\newlabel{eq:estimator-radius}{{7}{4}{Effective-channel error-ball calibration}{equation.3.7}{}}
+\newlabel{sec:curvature-moments}{{4}{4}{Curvature-summary certificates}{section.4}{}}
+\newlabel{eq:curvature-dual}{{8}{4}{Trust-region dual foundation}{equation.4.8}{}}
+\newlabel{eq:curvature-inverse-form}{{9}{4}{Trust-region dual foundation}{equation.4.9}{}}
+\newlabel{eq:curvature-moment-certificate}{{10}{4}{Trust-region dual foundation}{equation.4.10}{}}
+\newlabel{eq:one-moment-upper}{{11}{4}{Zero- and one-moment certificates}{equation.4.11}{}}
+\newlabel{eq:curvature-moment-summary}{{12}{5}{Two-moment refinement}{equation.4.12}{}}
+\newlabel{prop:curvature-moment-certificate}{{1}{5}{Two-moment lower certificate}{proposition.1}{}}
+\newlabel{eq:curvature-resolvent-upper}{{13}{5}{Two-moment lower certificate}{equation.4.13}{}}
+\newlabel{cor:moment-class-sharpness}{{1}{5}{Sharp moment-class penalty}{theorem.4.1}{}}
+\newlabel{eq:moment-class-minimax}{{14}{5}{Sharp moment-class penalty}{equation.4.14}{}}
+\newlabel{eq:curvature-moment-nodes}{{15}{5}{Query evaluation and construction cost}{equation.4.15}{}}
+\newlabel{eq:one-moment-construction}{{16}{5}{Query evaluation and construction cost}{equation.4.16}{}}
+\newlabel{sec:spectral-comparators}{{4.5}{6}{Spectral and full-geometry comparators}{subsection.4.5}{}}
+\newlabel{eq:spectral-gains}{{17}{6}{Spectral and full-geometry comparators}{equation.4.17}{}}
+\newlabel{eq:R-piecewise-main}{{18}{6}{Spectral and full-geometry comparators}{equation.4.18}{}}
+\newlabel{eq:QG}{{19}{6}{Spectral and full-geometry comparators}{equation.4.19}{}}
+\newlabel{thm:six-scalar-infimum}{{2}{6}{Six-summary class infimum}{theorem.4.2}{}}
+\newlabel{eq:six-scalar-infimum}{{20}{6}{Six-summary class infimum}{equation.4.20}{}}
+\newlabel{alg:curvature-first-return}{{1}{6}{Forward-error allowances and exact fallback}{algorithm.1}{}}
+\newlabel{eq:quadratic-bound}{{21}{7}{Scope under observed channel norms}{equation.4.21}{}}
+\newlabel{eq:directional-gradient-interval}{{22}{7}{Scope under observed channel norms}{equation.4.22}{}}
+\newlabel{eq:directional-penalty}{{23}{7}{Scope under observed channel norms}{equation.4.23}{}}
+\newlabel{eq:direction-aware-value}{{24}{7}{Scope under observed channel norms}{equation.4.24}{}}
+\newlabel{eq:direction-aware-composites}{{25}{7}{Scope under observed channel norms}{equation.4.25}{}}
+\newlabel{sec:evaluation-protocol}{{5}{7}{Evaluation protocol}{section.5}{}}
+\newlabel{eq:evaluation-channel}{{26}{7}{Networks, candidates and cohorts}{equation.5.26}{}}
+\newlabel{tab:rule-map}{{1}{8}{Per-user state, structural assumptions, and query work after state construction. Common curvature scalars are $p,a,I_0,\beta _0,H,\kappa $. $J_{\rm CM}$ and $N_\theta $ denote multiplier nodes and angular cells, and $I_{\rm TR}$ counts secular iterations in subspace dimension $k=\min (n,m+1)$ (with per-station user count $K=k/L$ for TR-Block). The $O(J_{\rm CM})$ entries cover the \texttt {binary64} query path including its forward-error tagging checks; a triggered $\mathbb Q(\mathrm {i})$ fallback recomputes the gate exactly and is not covered by this count}{table.1}{}}
+\newlabel{sec:curvature-results}{{6}{9}{Results}{section.6}{}}
+\newlabel{sec:curvature-tightness}{{6.1}{9}{Certificate tightness and candidate coverage}{subsection.6.1}{}}
+\newlabel{tab:curvature-static}{{2}{9}{Static certification on the same 100 primary pools at the primary target $\gamma =1$ and the secondary target $\gamma =0.5$. The best radius in each pool uses the $0.005$ grid, with zero assigned to an unavailable pool. At $\rho =0.30$, candidate and pool counts have denominators $1\,200$ and $100$, respectively}{table.2}{}}
+\newlabel{sec:curvature-ablation}{{6.2}{9}{Value of the first and second moments}{subsection.6.2}{}}
+\newlabel{fig:moment-control}{{1}{10}{Moment-order ablation at $\gamma =1$ across 384 shared trial ratios on 100 primary pools. (a) Candidate coverage over the relative-radius grid. (b) Mean pool-best grid radius with pointwise paired 95\% intervals for successive increments}{figure.1}{}}
+\newlabel{fig:curvature-deadline}{{2}{10}{Cold first-return delivery at $(\gamma ,\rho )=(1,0.30)$ on the two 100-pool cohorts. Counts use seven-run pool medians and include on-demand state construction}{figure.2}{}}
+\newlabel{sec:curvature-evaluation}{{6.3}{10}{Delivery under computation budgets}{subsection.6.3}{}}
+\newlabel{tab:moment-timing}{{3}{11}{Online first-return delivery at the primary gate $(\gamma ,\rho )=(1,0.30)$. Each cohort has 100 pools and seven timed calls per pool. Delivery requires a certified candidate. Pool counts use the seven-run median decision time unless all seven runs are required. Individual-call counts are out of 700. P95 is the 95th percentile of per-pool median decision times over all pools, including pools with no certified candidate}{table.3}{}}
+\newlabel{sec:curvature-cost}{{6.4}{11}{Where the cost advantage comes from}{subsection.6.4}{}}
+\newlabel{sec:scaled-codebook}{{6.5}{11}{Operating conditions, scaling, and channel-law sensitivity}{subsection.6.5}{}}
+\newlabel{fig:matched-workload}{{3}{12}{Equal-workload timing and first-return traversal at $(\gamma ,\rho )=(1,0.30)$ on the 100 primary pools. (a) Total elapsed time for all 48 user gates, as the median of seven-run pool medians. (b) Mean number of candidates and user gates visited in a separate first-return traversal on the same pools}{figure.3}{}}
+\newlabel{tab:channel-laws}{{4}{12}{Channel-law sensitivity at $\gamma =1$ (20 pools and 240 candidates per law). Entries show mean pool-best certified radius and the number of candidates certified at $\rho =0.30$}{table.4}{}}
+\newlabel{sec:conclusion}{{7}{12}{Discussion and conclusion}{section.7}{}}
+\newlabel{app:moment-class-proof}{{A}{12}{Proof of spectral-measure sharpness}{appendix.A}{}}
+\newlabel{eq:two-moment-extremal-measure}{{27}{13}{Two moments}{equation.A.27}{}}
+\newlabel{eq:shift-loss-example}{{28}{13}{Multiplier optimization and physical constraints}{equation.A.28}{}}
+\newlabel{app:guarded-implementation}{{B}{13}{Forward-guarded binary64 construction and exact fallback}{appendix.B}{}}
+\newlabel{sub:app-allowances}{{B.1}{13}{Uncancelled-norm forward bounds and moment allowances}{subsection.B.1}{}}
+\newlabel{eq:s2-allowance-scale}{{29}{14}{Uncancelled-norm forward bounds and moment allowances}{equation.B.29}{}}
+\newlabel{eq:s2-fp-moments}{{30}{14}{Uncancelled-norm forward bounds and moment allowances}{equation.B.30}{}}
+\newlabel{sub:app-query}{{B.2}{14}{Query decision and fallback execution}{subsection.B.2}{}}
+\newlabel{eq:s2-fp-margin}{{31}{14}{Query decision and fallback execution}{equation.B.31}{}}
+\newlabel{app:reference-rational}{{C}{14}{Full-geometry S-procedure and exact rational verification}{appendix.C}{}}
+\newlabel{eq:reference-S-lemma}{{32}{14}{Full-geometry S-procedure and exact rational verification}{equation.C.32}{}}

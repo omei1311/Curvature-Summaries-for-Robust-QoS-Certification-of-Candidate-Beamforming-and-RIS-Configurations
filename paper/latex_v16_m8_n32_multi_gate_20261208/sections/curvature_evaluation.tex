@@ -1,0 +1,41 @@
+\subsection{Delivery under computation budgets}
+\label{sec:curvature-evaluation}
+At the primary gate $(\gamma,\rho)=(1,0.30)$, CM2 delivers $72$ primary
+pools and $68$ confirmation pools within $0.5$~ms
+(Fig.~\ref{fig:curvature-deadline} and Table~\ref{tab:moment-timing}).
+CM1 delivers $73$ and
+$70$ at the same budget. At $0.25$~ms, CM1 delivers $41$ and $39$, CM2
+delivers $14$ and $17$, and the three full-geometry references deliver
+zero. CM2's added candidate coverage therefore comes with a tradeoff in
+tight-budget first-return delivery.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{figures/shared_qr_deadlines.pdf}
+\caption{Cold first-return delivery at $(\gamma,\rho)=(1,0.30)$ on the
+two 100-pool cohorts. Counts use seven-run pool medians and include on-demand
+state construction.}
+\label{fig:curvature-deadline}
+\end{figure*}
+\input{tables/moment_runtime.tex}
+
+At $0.5$~ms, CM2 delivers $13$ [$7$, $20$] and $7$ [$2$, $12$] more pools
+than TR-Shared, which delivers the most pools among the full-geometry
+baselines at that budget in both cohorts. Requiring all seven measured calls to meet the budget gives
+differences of $20$ [$11$, $29$] and $11$ [$1$, $21$] pools. At $1$~ms,
+the median-based differences are $6$ [$2$, $11$] and $4$ [$1$, $8$].
+Across all pools, the cold P95 for CM2 is $1.123$ and $1.452$~ms
+versus $1.528$ and $1.786$~ms for TR-Shared. With prebuilt states and
+a $0.25$~ms warm budget, all methods reach their respective coverage
+ceilings by the median criterion. Warm P95 is smaller for TR-Shared
+($0.070$ and $0.089$~ms) than for CM2 ($0.112$ and $0.141$~ms).
+
+At the secondary gate $(\gamma,\rho)=(0.5,0.30)$, all five methods
+certify at least one candidate in all 100 pools of each cohort.
+At $0.25$~ms cold, CM1 delivers $87$ and $91$ pools and CM2 delivers
+$54$ and $48$, with zero for each TR variant. At $0.5$~ms, CM2 delivers
+$98$ and $100$ pools, compared with $96$ in both cohorts for TR-Shared
+and $97$ and $96$ for TR-Block. The primary-cohort paired intervals
+against both shared baselines include zero at $0.5$~ms. All methods
+reach full delivery at $2$~ms cold and $0.25$~ms warm
+(Supplementary Table~\ref{S-tab:moment-timing-gamma05}).

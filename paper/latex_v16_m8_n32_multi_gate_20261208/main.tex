@@ -1,0 +1,36 @@
+\documentclass[twoside,twocolumn]{article}
+\usepackage{xr-hyper}
+\usepackage{eittee-review}
+\externaldocument[S-]{crossrefs/supplement}[supplement.pdf]
+\setcitestyle{authoryear,round,semicolon}
+\addto{\captionsenglish}{\renewcommand{\figurename}{Fig.}}
+\input{sections/manuscript_title.tex}
+\title{\ManuscriptTitle}
+\hypersetup{pdftitle={\ManuscriptTitle}}
+\abstract{This work certifies quality of service (QoS) for fixed beamforming and reconfigurable intelligent surface (RIS) configurations over channel error balls. Applying two-node Gauss--Lobatto and left Gauss--Radau quadrature to the shifted trust-region dual yields reusable first- and second-moment certificates (CM1 and CM2). At a prescribed shift, their continuously optimized bounds attain the minimax penalties over the corresponding relaxed spectral-measure classes. In a two-cell network with eight antennas per station and a 32-element RIS, CM2 increases the mean pool-best certified radius from $0.34370$ with the direction-aware spectral-summary baseline GK-D to $0.38140$ at linear SINR target $1$, within $0.00275$ of the exact reference. At relative radius $0.30$, CM2 certifies $591$ of $1\,200$ candidates across $98$ of $100$ pools, versus $368$ across $87$ pools for GK-D. At target $0.5$, CM2 increases the mean radius over GK-D by $0.05825$. At target $1$ and a $0.5$~ms cold budget, CM2 delivers $72$ and $68$ pools in two 100-pool cohorts, versus $59$ and $61$ for candidate-shared QR and $73$ and $70$ for the cheaper CM1. Matched gate counts locate the cold-query savings in state construction. Full-geometry queries are faster once the state is cached.}
+\keywords{robust QoS certification; CSI uncertainty; trust-region methods; curvature moments; reconfigurable intelligent surface}
+\esm{Electronic supplementary materials: The supplement provides reference-solver diagnostics, code correspondence and rational witness checks, matched timing controls, cohort details, and proofs of the spectral and direction-aware comparisons}
+% Double-blinded review byline; identifying fields are on the separate title page
+\author{Anonymous author(s)}
+\affil{Author information blinded for double-blinded peer review}
+\shortauthor{Anonymous}
+\articleType{Research Article}
+\doi{}
+\clc{}
+\begin{document}
+\raggedbottom
+\maketitle
+\input{sections/introduction.tex}
+\input{sections/novelty_context.tex}
+\input{sections/problem_state.tex}
+\input{sections/curvature_certificate.tex}
+\input{sections/protocol.tex}
+\input{sections/evaluation.tex}
+\FloatBarrier
+\input{sections/discussion_conclusion.tex}
+\FloatBarrier
+\input{sections/main_appendices.tex}
+\FloatBarrier
+\bibliographystyle{eittee-review}
+\bibliography{references}
+\end{document}

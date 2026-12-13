@@ -1,0 +1,14 @@
+{
+ "n": 2160,
+ "decisions": {
+  "certified_feasible": 1811,
+  "certified_infeasible": 349
+ },
+ "max_abs_diff": 3.7255397211666264e-08,
+ "max_L_excess": -2.2595814108683498e-13,
+ "max_U_deficit": 1.2647660696529783e-12,
+ "misaccept": 0,
+ "misreject": 0,
+ "bound_order_violations": 0,
+ "med_wall": 0.026577850000023773
+}

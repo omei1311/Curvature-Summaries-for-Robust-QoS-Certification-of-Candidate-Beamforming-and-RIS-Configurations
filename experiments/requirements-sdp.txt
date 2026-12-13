@@ -1,0 +1,4 @@
+-r requirements-v611.txt
+# Historical corrected SDP archive records CVXPY 1.7.5 and CLARABEL.
+# The default scalar/TR workflow does not require this optional dependency.
+cvxpy==1.7.5

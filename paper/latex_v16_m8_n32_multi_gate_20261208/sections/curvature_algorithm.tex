@@ -1,0 +1,37 @@
+\begin{algorithm}[t]
+\caption{Curvature-Summary Construction and Fixed-Radius Certification}
+\label{alg:curvature-first-return}
+\footnotesize
+\begin{algorithmic}[1]
+\REQUIRE Ordered pool, target $\gamma$, noise $\sigma^2$, relative radius $\rho$, rule CM1 or CM2, and cold or warm mode.
+\STATE \textbf{Procedure BuildUser}$(b,C,\hat h,\gamma,\sigma^2)$
+\STATE Check aggregate input scales. Tag out-of-range inputs for exact verification.
+\STATE For untagged inputs, form the nominal summaries and guarded moments. Tag build-check or cancellation failures.
+\STATE For untagged states, form $(W,z)$ and cache node costs (Appendix~\ref{sub:app-allowances}).
+\RETURN the constructed state.
+\STATE \textbf{Procedure CheckUser}$(\mathrm{state},\rho)$
+\IF{$\rho\ge1$}
+  \RETURN uncertified.
+\ENDIF
+\IF{state is tagged for $\mathbb Q(\mathrm{i})$ fallback}
+  \RETURN exact rational witness decision at $\rho$ (Appendix~\ref{app:reference-rational}).
+\ENDIF
+\STATE Form the guarded radius $r_{\mathrm{up}}$ and evaluate $\tau_s(r_{\mathrm{up}})$ and $\Delta_{\mathrm{fp}}(r)$ (Appendix~\ref{sub:app-query}).
+\IF{zero-moment shortcut passes $L^{(0)}-\tau_s(r_{\mathrm{up}})-\Delta_{\mathrm{fp}}(r)>0$}
+  \RETURN certified.
+\ENDIF
+\STATE Evaluate $L=c_{\mathrm{lo}}-\ell_0r_{\mathrm{up}}^2$ if $r_{\mathrm{up}}=0$ or $G_{\mathrm{up}}=0$, else best node in~\eqref{eq:curvature-moment-nodes}.
+\RETURN certified if $L-\tau_s(r_{\mathrm{up}})-\Delta_{\mathrm{fp}}(r)>0$, else uncertified.
+\STATE \textbf{Procedure FirstReturn}$(\mathrm{pool},\rho,\mathrm{mode})$
+\FOR{each candidate $c$ in order}
+  \FOR{each user of $c$ in order}
+    \STATE Call \textbf{BuildUser} in cold mode; reuse state in warm mode.
+    \STATE Call \textbf{CheckUser}. If uncertified, stop checking $c$.
+  \ENDFOR
+  \IF{all users of $c$ pass}
+    \RETURN $c$.
+  \ENDIF
+\ENDFOR
+\RETURN no certificate.
+\end{algorithmic}
+\end{algorithm}

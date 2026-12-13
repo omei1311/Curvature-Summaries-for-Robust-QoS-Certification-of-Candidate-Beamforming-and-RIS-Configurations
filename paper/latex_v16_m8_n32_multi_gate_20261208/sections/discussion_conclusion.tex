@@ -1,0 +1,34 @@
+\section{Discussion and conclusion}
+\label{sec:conclusion}
+The two-moment certificate CM2 retains information about how the margin
+gradient aligns with curvature. On the eight-antenna, 32-element base
+network, it increases the mean pool-best certified radius over GK-D by
+$0.03770$ at $\gamma=1$ and $0.05825$ at $\gamma=0.5$. At the primary
+target and $\rho=0.30$, it expands coverage from $368$ to $591$
+candidates and from $87$ to $98$ pools. TR-Fast certifies $598$
+candidates across all $100$ pools, leaving two pools where CM2 does
+not certify a configuration. The common-node ablation attributes about
+$94\%$ of the primary-target radius gain over zero moments to the first
+moment. The second moment adds 21 candidates over the one-moment arm
+at that gate, with both arms covering the same 98 pools. These results
+support using CM2 when a controller needs a wider choice of certified
+configurations or ranks candidates by radius.
+
+The computational tradeoff depends on the deadline and the reuse of
+certification states. At the primary target, CM1 delivers slightly more
+pools at $0.5$~ms than CM2, and both improve delivery over the shared-QR
+references. With equal gate workload at that target, CM2 takes
+$3.788$~ms for a cold on-demand pass, compared with $7.094$~ms for TR-Fast.
+Cached gate evaluation favors the full-geometry state. The larger-codebook
+results quantify how the cold delivery gains depend on the operating
+point. The reported times use fixed candidate inputs and a single-threaded
+implementation.
+
+These results concern certification over the specified CSI error region.
+Known-covariance ellipsoids $e^HWe\le r^2$ ($W\succ0$) map
+to~\eqref{eq:robust-margin} by whitening
+(Section~\ref{sec:error-calibration}). The stronger-coupling simulations
+show how the chosen radius changes the operating region. Mean certified
+radii improve with curvature information. At $(\gamma,\rho)=(1,0.30)$
+under stronger cross-cell coupling, the tested candidate pools are
+unavailable even for the full-geometry reference.

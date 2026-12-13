@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Online first-return delivery at the secondary base-network gate
+$(\gamma,\rho)=(0.5,0.30)$. Each cohort has 100 pools and seven timed
+calls per pool. Delivery requires a certified candidate. Pool counts use
+the seven-run median decision time unless all seven runs are required.
+Individual-call counts are out of 700. P95 is the 95th percentile of
+per-pool median decision times over all pools.}
+\label{tab:moment-timing-gamma05}
+\begin{tabular}{@{}lrrrrr@{\hspace{8pt}}rrrrr@{}}
+\toprule
+ & \multicolumn{5}{c}{Primary cohort} & \multicolumn{5}{c}{Confirmation cohort} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Budget criterion & CM1 & CM2 & TR-Fast & TR-Shared & TR-Block & CM1 & CM2 & TR-Fast & TR-Shared & TR-Block \\
+\midrule
+Cold $0.25$~ms & 87 & 54 & 0 & 0 & 0 & 91 & 48 & 0 & 0 & 0 \\
+Cold $0.5$~ms & 98 & 98 & 69 & 96 & 97 & 100 & 100 & 76 & 96 & 96 \\
+Cold $0.5$~ms, all seven runs & 79 & 78 & 10 & 62 & 58 & 86 & 71 & 7 & 60 & 54 \\
+Cold $0.5$~ms, individual calls & 667 & 662 & 431 & 630 & 625 & 684 & 660 & 443 & 629 & 619 \\
+Cold $1$~ms & 100 & 100 & 98 & 100 & 100 & 100 & 100 & 99 & 100 & 100 \\
+Cold $1$~ms, all seven runs & 99 & 97 & 83 & 93 & 92 & 99 & 95 & 80 & 90 & 90 \\
+Cold $2$~ms & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 \\
+Cold $4$~ms & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 \\
+Warm $0.25$~ms & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 \\
+No deadline & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 & 100 \\
+Cold P95 (ms) & 0.265 & 0.280 & 0.609 & 0.432 & 0.394 & 0.273 & 0.298 & 0.632 & 0.376 & 0.400 \\
+Warm P95 (ms) & 0.029 & 0.025 & 0.015 & 0.016 & 0.016 & 0.025 & 0.024 & 0.016 & 0.016 & 0.017 \\
+\bottomrule
+\end{tabular}
+\end{table*}

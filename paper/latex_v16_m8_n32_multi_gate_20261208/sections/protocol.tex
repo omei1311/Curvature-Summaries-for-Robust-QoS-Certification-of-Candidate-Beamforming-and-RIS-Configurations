@@ -1,0 +1,81 @@
+\section{Evaluation protocol}
+\label{sec:evaluation-protocol}
+\subsection{Networks, candidates and cohorts}
+The base two-cell network comprises $L=2$ base stations with $M=8$ antennas
+and $K=2$ served users per station, assisted by an $N=32$ two-bit RIS at
+unit per-station transmit power and noise power $\sigma^2=0.05$. The nominal
+effective link from station $j$ to user $u$ is
+\begin{equation}
+ \hhat_{j,u}=\chi_{j,u}[d_{j,u}+G_j^H\diag(\theta)f_u],
+ \label{eq:evaluation-channel}
+\end{equation}
+where $G_j,d_{j,u},f_u$ denote BS--RIS, direct, and RIS--user channels with
+independent $\mathcal{CN}(0,1/M)$ entries for $G_j,d_{j,u}$ and
+$\mathcal{CN}(0,1/N)$ entries for $f_u$, and $\chi_{j,u}$ equals $1$ in-cell
+and $0.5$ cross-cell. Pairing the all-ones phase vector and five uniform
+two-bit phase draws with maximum-ratio transmission (MRT) and regularized
+zero forcing ($H_j(H_j^HH_j+0.1I)^{-1}$, columns normalized to $1/\sqrt K$)
+produces $P=12$ candidates per pool.
+
+The primary cohort (seeds 8301--8400, 100 pools) supplies the static
+comparison, common-node ablation, and equal-workload benchmark. A
+disjoint confirmation cohort (seeds 91001--91100, 100 pools) from the same
+simulator provides a second first-return timing cohort and the secondary-target
+configuration-selection check. Enlarged codebooks
+with $(M,K,N)=(16,3,64)$ and $(32,4,128)$
+($24$ candidates per pool) are evaluated on seeds 8501--8524, cross-channel
+sensitivity on seeds 6101--6120, and static replication on seeds
+8201--8300 (Supplementary Table~\ref{S-tab:evaluation-cohorts}).
+\input{tables/table_rule_map.tex}
+
+\subsection{Outcomes}
+The primary base-network target is the linear SINR $\gamma=1$ ($0$~dB),
+and $\gamma=0.5$ is the secondary target. Both are in the frozen base-network
+evaluation. We evaluate radii on the grid $0:0.005:1$ and report mean pool-best certified
+radius $R_M$, assigning zero to pools with no passing candidate. At the
+requested radius $\rho=0.30$, we count certified candidates and pools with
+at least one such candidate. The primary cohort has $1200$ candidates and
+$100$ pools. For configuration selection, we rank by certified grid radius,
+break ties by candidate index, and evaluate the chosen candidate's radius
+with the TR-Fast reference.
+
+\subsection{Matched comparisons and timing}
+To isolate curvature-moment information from multiplier-grid and threshold
+choices, the moment ablation evaluates zero, one, and two moments alongside
+the exact shifted resolvent $\Phi$ at $384$ shared trial nodes under common
+$(\ell_0,\tau_s)$. An equal-workload benchmark evaluates all $48$ user gates
+per primary pool to separate state construction from gate evaluation. The
+paired deadline benchmark compares CM1, CM2, TR-Fast, TR-Shared, and TR-Block
+at $(\gamma,\rho)=(1,0.30)$ and $(0.5,0.30)$ across both 100-pool two-cell
+cohorts. On the enlarged RIS codebooks we report $(1,0.30)$ and $(2,0.20)$.
+All rules traverse
+identical candidate and user orders under~\eqref{eq:summary-threshold},
+skipping a candidate at its first uncertified user and stopping at the first
+certified candidate, with method and cold/warm call orders randomized within
+every repetition.
+
+Wall-clock timings use \texttt{perf\_counter\_ns} in a warmed single-threaded
+process (Windows 11, Intel Core i7-12700H, Python 3.12.7, NumPy 1.26.4, Intel
+MKL) starting from in-memory $(b,C,\hat h)$ arrays. The equal-workload
+measurements use a separate timing session at each reported target, with
+matched methods within each session. Cold queries include
+on-demand state construction, gate checks, and any triggered $\mathbb Q(\mathrm{i})$
+fallback, whereas warm queries start from cached states; the sub-millisecond
+budgets measure the certification query alone after candidate construction and
+channel estimation. Each pool--gate pair
+is timed over seven repetitions after one untimed warmup. We report
+seven-run median deadline delivery, counts of individual calls meeting the
+budget, and strict all-seven delivery. P95 is the 95th percentile of the
+per-pool median decision times across all pools, including those with no
+certifiable candidate.
+
+\subsection{Numerical verification and statistical analysis}
+We cross-check the full-geometry implementations on the same user gates and
+compare TR-Fast grid endpoints with TR. The independent replay archive
+provides exact $\mathbb Q(\mathrm{i})$ checks of accepted certificates and
+reproduces the recorded timing-gate decisions for the reported cohorts.
+The reference-solver checks and $38$ analytic range-cancellation tests
+assess the numerical implementation (Supplementary Sections
+~\ref{S-app:numerical-validation}--\ref{S-sub:s2-validation}).
+Confidence intervals are pointwise 95\% paired percentile bootstrap intervals
+over $4\,000$ whole-pool resamples.

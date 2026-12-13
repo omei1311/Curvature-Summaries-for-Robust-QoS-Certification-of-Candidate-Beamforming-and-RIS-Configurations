@@ -1,0 +1,27 @@
+{
+  "gamma": 0.5,
+  "gate": 0.3,
+  "seeds": [
+    8301,
+    8400
+  ],
+  "archived_gk_d_endpoint_matches": 4800,
+  "improved_user_endpoints": 0,
+  "improved_candidate_endpoints": 0,
+  "improved_pool_endpoints": 0,
+  "mean_delta": 0.0,
+  "ci95": [
+    0.0,
+    0.0
+  ],
+  "weber": {
+    "mean_pool_best_rho": 0.47090000000000004,
+    "gate_candidates": 1065,
+    "gate_pools": 100
+  },
+  "joint": {
+    "mean_pool_best_rho": 0.47090000000000004,
+    "gate_candidates": 1065,
+    "gate_pools": 100
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "protocol_version": "V13-M8-N32-channel-laws-20261207",
+  "frozen_before_results": true,
+  "seeds": [6101,6102,6103,6104,6105,6106,6107,6108,6109,6110,6111,6112,6113,6114,6115,6116,6117,6118,6119,6120],
+  "conditions": [
+    {"name":"rayleigh_balanced","label":"Rayleigh balanced","cross_cell_scale":0.5,"rician_K":0.0,"spatial_correlation":0.0},
+    {"name":"rayleigh_strong_cross","label":"Rayleigh strong cross-link","cross_cell_scale":0.9,"rician_K":0.0,"spatial_correlation":0.0},
+    {"name":"correlated_rician","label":"Correlated Rician","cross_cell_scale":0.5,"rician_K":3.0,"spatial_correlation":0.7}
+  ],
+  "channel_generation": "Reuse experiments_c.generate_seed for Gaussian innovations and six 2-bit phase states. Correlated condition uses R_N[i,j]=0.7^abs(i-j), Hermitian square roots on both sides of G and on f and d. RIS G/f receive rank-one/unit-modulus ULA LoS components at K=3 with independently fixed-seed angles; direct d stays correlated Rayleigh. G/d per-entry innovation variance 1/M, f 1/N. LoS amplitudes for G/f are 1/sqrt(M) and 1/sqrt(N), matching V13's 0.5 and 0.25 at M=4,N=16 and preserving the per-entry Rician power ratio at larger sizes. All links normalized, no path-loss calibration.",
+  "LoS_angle_seed_offset":100000,
+  "network":{"base_stations":2,"antennas_per_station":8,"users":4,"users_per_station":2,"RIS_elements":32,"phase_states":6,"phase_values":"1,j,-1,-j","beam_types":["MRT","RZF"],"RZF_regularization":0.1,"per_station_total_power":1.0,"per_stream_power":0.5,"candidates_per_seed":12},
+  "gammas":[0.5,1.0,2.0],
+  "noise_power":0.05,
+  "rho_max":1.0,
+  "rho_grid_step":0.005,
+  "theta_cells":1024,
+  "exact_rho_bracket_tolerance":0.00001,
+  "exact_multiplier_relative_tolerance":1e-12,
+  "deployment_gates":[0.06,0.15,0.30],
+  "methods":{"Q_old":"6","Q_G":"6","Q_GH":"6+H","L_quad":"6+kappa","Q_GK":"6+kappa","Q_GHK":"6+H+kappa"},
+  "acceptance_threshold":"summary_clients.tau_summary; common for all methods and exact reference endpoints",
+  "radius_rule":"Safe suffix-max closure of 201 point interval-lower-bound profiles; largest grid point passing all users. Distinct uncertified, nominal-only, nominally-infeasible flags; plotting maps uncertified to zero.",
+  "selection_rule":"Largest certified radius; ties broken by candidate index alone. Uncertified pool has no selected candidate. Store exact bracket of selected candidate, exact-oracle best bracket and conservative interval regret/retention.",
+  "statistics":{"unit":"independent channel seed; 12 candidates and all gamma/rho queries clustered; same seed reused across conditions","bootstrap_seed":2026102669,"bootstrap_replicates":4000,"confidence_level":0.95,"interval":"paired percentile seed bootstrap; ratio-of-sums for feasible-candidate coverage; paired differences computed within the same resample","primary_metrics":["accepted candidates / all 12 candidates per seed","per-seed best certified radius","deployable-seed fraction"],"secondary_metrics":["accepted / reference-feasible candidates","selected candidate exact radius versus same-pool exact oracle","nominal-feasible conditional radius retention"],"comparisons":[["Q_G","Q_old"],["Q_G","L_quad"],["Q_GK","L_quad"],["Q_GHK","L_quad"],["Q_GH","Q_G"],["Q_GHK","Q_GK"]]},
+  "verification":{"all_certified_user_endpoints":true,"all_candidate_grid_truth_from_exact_brackets":true,"scalar_profiles":"rho=0,.15,.60,1 for first candidate of every condition/seed/gamma, user 0","full_vs_lowrank":"rho=0,.15,1 for first candidate of every condition/seed/gamma, user 0","physical_geometry":"every candidate: common stacked beams and channels; per-BS power1; spectral-summary compatibility"},
+  "reporting":"All predefined conditions, seeds, gamma/rho gates retained. No statistical independence assigned to candidates, repeated queries or conditions sharing a seed. Pooled intervals resample the entire seed across all conditions. No data-based parameter changes. Exact reference radius bracket endpoints, rather than point values, define conservative retention."
+}

@@ -1,0 +1,246 @@
+\appendix
+\titleformat{\section}[block]{\fontsize{12pt}{12pt}\selectfont \sf \bf}{Appendix \thesection:}{0.5em}{}
+
+\section{Proof of spectral-measure sharpness}
+\label{app:moment-class-proof}
+Write $\delta_x$ for unit mass at $x$. The classes $\mathcal M_k$ in
+Theorem~\ref{cor:moment-class-sharpness} consist of finite nonnegative
+measures on $[0,U_A]$. For $G=0$, each nonempty class contains only the
+zero measure. For $G>0$, $\mathcal M_1$ is nonempty if and only if
+$0\le M_1\le U_AG$, and $\mathcal M_2$ is nonempty if and only if
+$0\le M_1\le U_AG$ and $M_1^2/G\le M_2\le U_AM_1$. Necessity follows
+from Cauchy--Schwarz ($\int\lambda\,d\nu)^2\le G\int\lambda^2\,d\nu$ and
+$\lambda^2\le U_A\lambda$ on $[0,U_A]$; sufficiency is established by
+the atomic measures constructed below. For $k=1$ and $k=2$ the measures
+are the two-node Gauss--Lobatto and left Gauss--Radau representations,
+including their degenerate cases.
+
+\paragraph{Zero and one moment.}
+For $k=0$, $(\vartheta+\lambda)^{-1}\le 1/\vartheta$ on $[0,U_A]$ and
+$\nu_0^*=G\delta_0$ attains $F_0(\vartheta)$ for every $\vartheta>0$.
+For $k=1$, convexity bounds $(\vartheta+\lambda)^{-1}$ above by its
+secant between $0$ and $U_A$; integrating against any $\nu\in\mathcal M_1$
+gives $F_1(\vartheta)$ in~\eqref{eq:one-moment-upper}, and the two-point
+measure $\nu_1^*=(G-M_1/U_A)\delta_0+(M_1/U_A)\delta_{U_A}\in\mathcal M_1$
+attains the secant bound simultaneously for all $\vartheta>0$.
+
+\paragraph{Two moments.}
+If $M_1=0$, nonnegative support forces $\nu=G\delta_0$ and $M_2=0$.
+Otherwise set $z=M_2/M_1\in(0,U_A]$ and $W=M_1^2/M_2\in(0,G]$. Then
+\begin{equation}
+ \nu_2^*=(G-W)\delta_0+W\delta_z
+ \label{eq:two-moment-extremal-measure}
+\end{equation}
+belongs to $\mathcal M_2$ with total mass $G$, first moment $Wz=M_1$,
+and second moment $Wz^2=M_2$, including the single-atom boundary
+$M_1^2=GM_2$ and the right-endpoint boundary $M_2=U_AM_1$. For any
+$\nu\in\mathcal M_2$, the normalized measure $\lambda\,d\nu/M_1$ is a
+probability distribution with mean $z$. Applying Jensen's inequality to
+the convex function $\lambda\mapsto(\vartheta+\lambda)^{-1}$ under
+$\lambda\,d\nu/M_1$ yields $\int\lambda(\vartheta+\lambda)^{-1}\,d\nu\ge
+M_1/(\vartheta+z)$. Substituting
+$\vartheta/(\vartheta+\lambda)=1-\lambda/(\vartheta+\lambda)$ gives
+$\Phi_\nu(\vartheta)\le F_2(\vartheta)$
+in~\eqref{eq:curvature-resolvent-upper}. Because $\lambda\,d\nu_2^*/M_1
+=\delta_z$ is supported at a single point, equality holds at $\nu_2^*$
+for every $\vartheta>0$.
+
+\paragraph{Multiplier optimization and physical constraints.}
+Because $P_\nu(\vartheta)\le P_{\nu_k^*}(\vartheta)=\vartheta r^2+
+F_k(\vartheta)$ holds uniformly across $\nu\in\mathcal M_k$ and
+$\vartheta>0$, taking infima over $\vartheta>0$ preserves the inequality
+and $\nu_k^*$ attains the outer supremum without assuming attainment of
+the trial infimum, proving~\eqref{eq:moment-class-minimax}. The penalty
+vanishes at $r=0$ ($\vartheta\to\infty$) and at $G=0$
+($\vartheta\downarrow0$), and for $G,r>0$ at $k=0$ yields
+$c_q-\ell_0r^2-2r\sqrt G$. Uniform dominance likewise implies sharpness
+over any fixed trial set and for uniform threshold decisions over
+$\mathcal M_k$.
+
+At the physical array level, $A_+=bb^H-\gamma CC^H+\ell_0 I$ and
+$g=A\hat h$ restrict the realizable measures further: for $C=0$,
+$b=e_1$, $\hat h=2e_1$, $\ell_0=\sigma^2=0$, and $r=1$, the physical
+$g$-weighted measure is $4\delta_1$ (margin $1$), whereas $\mathcal M_0$
+admits $4\delta_0$ (margin $0$). Restricting the dual multiplier to
+$\mu>\ell_0$ can also incur loss when the unrestricted optimizer
+satisfies $\mu^*<\ell_0$: for $\gamma=1$, $b=\sqrt2\,e_1$,
+$C=[e_1,e_2/\sqrt2]$, $\hat h=e_1$, and $r=1$, one has
+$A=\diag(1,-1/2)$, $g=e_1$, $\ell_0=1$, and $\mu^*=1/2$, giving
+\begin{equation}
+ q^*(r)=c_q-\tfrac76,\qquad
+ \sup_{\mu>\ell_0}D_{\rm TR}(\mu)=c_q-\tfrac32,
+ \label{eq:shift-loss-example}
+\end{equation}
+where $F_2$ reproduces $\Phi$ exactly and the shift restriction costs $1/3$.
+
+\section{Forward-guarded binary64 construction and exact fallback}
+\label{app:guarded-implementation}
+This appendix specifies the forward-error-guarded \texttt{binary64}
+operations and exact-rational fallback in
+Algorithm~\ref{alg:curvature-first-return}. Using standard forward-error
+bounds \citep{Higham2002Accuracy}, every input tagged by the range or
+cancellation checks is decided online by the exact $\mathbb Q(\mathrm{i})$
+verifier ($38$ analytic range-cancellation tests pass, with zero wireless
+timing triggers). For the reported $\gamma=1$ results, the independent
+replay verifies $39\,985$ accepted wireless witnesses in
+$\mathbb Q(\mathrm{i})$ and confirms the archived moment gate decisions
+(Supplementary Section~\ref{S-sub:s2-validation}).
+
+\subsection{Uncancelled-norm forward bounds and moment allowances}
+\label{sub:app-allowances}
+From finite arrays $(b,C,\hat h)$ with $C\in\C^{n\times m}$, the builders
+first evaluate the rounded norms $p=\|b\|^2$, $H=\|\hat h\|$, and
+$\|C\|_F^2=\operatorname{Re}\langle C,C\rangle$ ($0$ if $m=0$). The float path
+requires $p$, $\gamma$, and each nonzero scale among $H$, $\|C\|_F^2$,
+and $\sigma^2$ to lie in $[2^{-64},2^{64}]$. A zero channel or interference
+norm is allowed only when its array is zero. With $\varepsilon=2^{-52}$ and
+$\eta_b=64\varepsilon(n+m+1)$, inputs outside this range or with
+$\eta_b\ge10^{-3}$ are tagged for exact evaluation before operator products.
+
+For inputs within range the builders form $\hat s=|b^H\hat h|$,
+$a=\hat s/\sqrt p$, $\hat I_0=\|C^H\hat h\|$, and
+$\beta_0=\sqrt{\max\{0,\lambda_{\max}((B+B^H)/2)\}}$ for $B=C^HC$,
+with $\beta_0=0$ when $C=0$.
+Forward inner-product allowances
+\citep{Higham2002Accuracy} scale with the uncancelled norms $\delta_s=\eta_b
+\sqrt p\,H$ and $\delta_I=\eta_b\|C\|_FH$, giving directional amplitudes
+$s_{\rm lo}=\max\{0,\hat s-\delta_s\}$, $s_{\rm up}=\hat s+\delta_s$,
+$I_{0,\rm lo}=\max\{0,\hat I_0(1-\eta_b)-\delta_I\}$, and
+$I_{0,\rm up}=\hat I_0(1+\eta_b)+\delta_I$. Setting
+$c_{\rm lo}^+=s_{\rm lo}^2$, $c_{\rm lo}^-=\gamma I_{0,\rm up}^2+\gamma\sigma^2$,
+$c_{\rm hi}^+=s_{\rm up}^2$, and $c_{\rm hi}^-=\gamma I_{0,\rm lo}^2+\gamma\sigma^2$,
+the guarded nominal margin, upper nominal bound, and shift are
+\begin{equation}
+\begin{aligned}
+ c_{\rm lo}&=c_{\rm lo}^+-c_{\rm lo}^--8\varepsilon(c_{\rm lo}^++c_{\rm lo}^-),\\
+ c_{\rm hi}&=c_{\rm hi}^+-c_{\rm hi}^-+8\varepsilon(c_{\rm hi}^++c_{\rm hi}^-),\\
+ \ell_{\rm b}&=\gamma\beta_0^2,\qquad \ell_{\rm f}=\gamma\|C\|_F^2,\\
+ \ell_0&=\ell_{\rm b}+\eta_b\max\{1,p,\ell_{\rm f}\},
+\end{aligned}
+\label{eq:s2-allowance-scale}
+\end{equation}
+with $\beta_{0,\rm up}=\sqrt{\ell_0/\gamma}$ and $c_{\rm abs,up}=c_{\rm hi}^+
++c_{\rm lo}^-$. After forming $g$ and evaluating $M_1$ via
+\eqref{eq:one-moment-construction} (CM1) or forming $A_+g$ to evaluate
+$M_1=\operatorname{Re}(g^HA_+g)$ and $M_2=\|A_+g\|^2$ (CM2), put
+$s_g=\max\{\sqrt G,(p+\ell_{\rm f})H\}$ and $s_A=p+\ell_{\rm f}+\ell_0$. Since
+$(\sqrt G+\eta_b s_g)^2\le G+3\eta_b s_g^2$ whenever $\eta_b\le1$, the
+adjusted moments and spectral cap are
+\begin{equation}
+\begin{aligned}
+ G_{\rm up}&=G+3\eta_b s_g^2,\\
+ M_{1,\rm lo}&=\max\{0,M_1-3\eta_b s_g^2s_A\},\\
+ M_{2,\rm up}&=M_2+3\eta_b s_g^2s_A^2 &&\text{(CM2)},\\
+ U_{A,\rm up}&=p+\ell_0+\eta_b\max\{1,p,\ell_0\}
+ &&\text{(CM1)}.
+\end{aligned}
+\label{eq:s2-fp-moments}
+\end{equation}
+In real arithmetic at a common admissible shift, increasing $G$ or $M_2$ (or
+$U_A$) and decreasing $M_1\ge0$ upper-bounds $F_1$ and $F_2$. CM1 sets
+$z=U_{A,\rm up}$ and retains $W=M_{1,\rm lo}/z$ if $0<W\le G_{\rm up}$ ($W=0$
+otherwise); CM2 retains $z=M_{2,\rm up}/M_{1,\rm lo}$ and $W=M_{1,\rm lo}/z$
+when $M_{1,\rm lo},M_{2,\rm up}>0$, $0<z\le2^{256}$, and $0<W\le G_{\rm up}$.
+Otherwise CM2 sets $(W,z)=(0,0)$ and uses the zero-moment bound. The state
+stores $D=\max\{0,G_{\rm up}-W\}$ and $\kappa_{\rm up}=\sqrt{G_{\rm up}}$.
+An eigensolver failure, a nonfinite build check, or a nominal band
+$c_{\rm hi}-c_{\rm lo}>10^{-6}\max\{|c_{\rm lo}|,\gamma\sigma^2,10^{-9}\}$
+also tags the inputs for exact evaluation. Tagged states keep a snapshot of
+$(b,C,\hat h)$ for the verifier.
+
+\subsection{Query decision and fallback execution}
+\label{sub:app-query}
+At $\rho\ge1$, \texttt{CheckUser} returns uncertified immediately. The
+feasible error $e=-\hat h$ makes the margin nonpositive, whereas the
+threshold is positive. For other queries to tagged states, \texttt{CheckUser}
+converts the inputs $(b,C,\hat h,\gamma,\sigma^2,\rho)$ to exact rationals over
+$\mathbb Q(\mathrm{i})$, validates the shift $\ell_0$ (or the exact
+$\gamma\|C\|_F^2$) by Hermitian Schur complements, and proposes trial
+multipliers using relative-precision dyadic upper approximations to
+$\sqrt{G}$ and $r$ when both are positive. It evaluates the rational
+witness inequality of Appendix~\ref{app:reference-rational} at the requested
+radius within the timed call. The gate is certified only if a proposed
+witness verifies.
+
+Otherwise, for $W>0$, the kernel caches $33$ logarithmically spaced nodes
+$d_j=\kappa_{\rm up}\exp((1-j/32)\log\lambda)$ with $j=0,\ldots,32$ and
+$\lambda=\max\{\sqrt{D/G_{\rm up}},2^{-20}\}$, together with the base costs
+$d_j+D/d_j$ ($d=\kappa_{\rm up}$ when $W=0<\kappa_{\rm up}$).
+For the float path, let $r_{\rm f}=0$ if $\rho=0$ or $H=0$ and
+$r_{\rm f}=\max\{\rho H,2^{-256}\}$ otherwise. The kernel evaluates
+$\tau_s(r_{\rm up})$ in~\eqref{eq:summary-threshold} at
+$r_{\rm up}=r_{\rm f}(1+\eta_b)$ and forms
+\begingroup\small
+\begin{equation}
+\begin{aligned}
+\Delta_{\rm fp}(r)&=64\varepsilon\max\bigl\{1,c_{\rm abs,up},\,
+ r_{\rm up}^2(p+\ell_0),\\[-0.5ex]
+ &\quad 2r_{\rm up}(\sqrt p\,s_{\rm up}+\gamma\beta_{0,\rm up}I_{0,\rm up})\bigr\}
+ +10^{-8}(c_{\rm hi}-c_{\rm lo}).
+\end{aligned}
+\label{eq:s2-fp-margin}
+\end{equation}
+\endgroup
+With $B_r=c_{\rm lo}-\ell_0r_{\rm up}^2$, the kernel checks the shortcut
+$L^{(0)}=c_{\rm lo}-(\ell_0r_{\rm up}+2\kappa_{\rm up})r_{\rm up}$ and, if
+needed, $L=B_r-r_{\rm up}\min_j\{d_j+D/d_j+W/(d_j+zr_{\rm up})\}$, accepting
+when $L-\tau_s(r_{\rm up})-\Delta_{\rm fp}(r)>0$. In real arithmetic,
+$r_{\rm up}$, $\tau_s(r_{\rm up})$, and $\Delta_{\rm fp}(r)$ are nondecreasing
+in $\rho$, so accepted grid indices $0,\ldots,200$ form a monotone prefix.
+The boundary and adversarial range checks are reported in Supplementary
+Section~\ref{S-sub:s2-validation}.
+
+\section{Full-geometry S-procedure and exact rational verification}
+\label{app:reference-rational}
+For $\mu\ge0$ with $A+\mu I\succeq0$ and $g\in\operatorname{range}(A+\mu I)$,
+the unrestricted trust-region dual value is
+$D_{\rm TR}(\mu)=c_q-\mu r^2-g^H(A+\mu I)^\dagger g$, certified globally
+by ball membership, $(A+\mu I)e=-g$, and $\mu(\|e\|^2-r^2)=0$. For $r>0$, the
+equivalent S-procedure semidefinite program maximizes $t$ over $\lambda\ge0$
+subject to
+\begin{equation}
+ K(t,\lambda)=
+ \begin{bmatrix}
+ A+\lambda I&g\\
+ g^H&c_q-t-\lambda r^2
+ \end{bmatrix}\succeq0,
+ \label{eq:reference-S-lemma}
+\end{equation}
+attaining $q^*(r)$ by strong S-lemma duality under strict ball
+feasibility~\citep{Rendl1997TrustRegion,Fortin2004TrustRegion}. Any
+approximate numerical solution $(t,\lambda)$ is repaired to an exact dual
+certificate via $(t,\lambda)\mapsto(t-\Delta_{\rm sdp}(1+r^2),
+\lambda+\Delta_{\rm sdp})$ with
+$\Delta_{\rm sdp}\ge\max\{0,-\lambda,-\lambda_{\min}(K)\}$.
+
+For exact rational witness verification over $\mathbb Q(\mathrm{i})$ (used
+for the online fallback and for the accepted-witness audits
+in Supplementary Section~\ref{S-sub:s2-validation}), $(b,C,\hat h,\gamma,
+\sigma^2,\rho)$, $\ell_0$, and $\vartheta>0$ are represented as exact
+rationals. The verifier certifies $\ell_0I-\gamma C^HC\succeq0$ via exact
+Hermitian Schur complements, evaluates $p,a^2,I_0^2,c_q,\|\hat h\|^2,G,M_1,
+M_2$, and $r^2=\rho^2\|\hat h\|^2$ without rounding, computes $F_2(\vartheta)$
+(or substitutes $M_2=M_1(p+\ell_0)$ at exact cap $U_A=p+\ell_0$ for CM1), and
+verifies that the rational lower margin strictly exceeds a dyadic rational
+upper bound on $\tau_s(r)$.
+
+\section*{Data and code availability}
+\begingroup\raggedright
+\nolinkurl{QoS_Certification_Reproducibility.zip} provides the base
+implementation and exact witness auditors. \nolinkurl{V13_M8_N32_20261207.zip}
+provides the eight-antenna, 32-element records and code overrides, including
+the primary and secondary static and deadline results, the scaled-codebook
+results, the $\gamma=0.5$ ablation and equal-workload timing, and the
+selection, Weber-envelope, and solver audits.
+\nolinkurl{V15_Gamma1_Extension_20261207.zip} adds the $\gamma=1$
+common-node ablation, equal-workload timing, and data for the three figures.
+The package README gives the build and reproduction commands.\par\endgroup
+
+\section*{List of electronic supplementary materials}
+Supplementary Sections~\ref{S-app:numerical-validation}--\ref{S-app:direction-aware-proof}
+provide the reference solver and bracket-width diagnostics, code-correspondence,
+scaled-pool and cohort tables
+(Tables~\ref{S-tab:guard-code}--\ref{S-tab:evaluation-cohorts}), rational
+witness and linear-programming audits, complete proofs of
+Theorem~\ref{thm:six-scalar-infimum} and the \citet{Weber2022NISQ}
+correspondence, and cell-discretization and positive-prefix proofs for GK-D.

@@ -1,0 +1,50 @@
+\section{Related work}
+\label{sec:related-work}
+\subsection{Full-geometry robust QoS certification}
+Conic and semidefinite formulations address worst-case beamforming
+design~\citep{Vorobyov2003RobustAdaptive,Gershman2010ConvexBeamforming,Shenouda2007RobustConic}.
+With beams and powers fixed, the spherical-error case of
+\citet[Theorem~1]{Zheng2008EllipsoidalMIMO} gives the full-geometry
+feasibility test for the quadratic margin studied here.
+\citet{Tajer2011Multicell} design multicell precoders with per-link error
+balls, whereas a single stacked error vector drives both desired and
+interfering links for each user of a candidate configuration. Robust
+codebook design assigns precoders under covariance
+uncertainty~\citep{Cheng2013Codebook}.
+
+Recent RIS transmission studies jointly optimize active precoders and passive
+phase shifts under cascaded-channel uncertainty
+\citep{Zhou2020Cascaded,Zheng2025MultifunctionalRIS}, bounded and statistical
+multicell CSI errors \citep{Gao2024MulticellRIS}, discrete phase codebooks
+\citep{Wu2025DiscretePhaseIRS}, and cell-free backhaul constraints
+\citep{Yao2023CellFreeRIS}. Practical RIS formulations further incorporate
+phase-dependent power consumption \citep{Xu2023EnergyEfficiencyRIS} and
+hardware impairments \citep{Peng2025RateSplittingIRS}. Complementing offline
+synthesis, we take a candidate pool as input and study what an online
+controller can certify from compact versus full-geometry representations of
+the same arrays under a shared error-ball model.
+
+\subsection{Certification from spectral descriptors}
+Compressing the interference operator to spectral gains defines a class
+of compatible instances whose worst-case margin is an optimal-recovery
+quantity~\citep{Micchelli1977OptimalRecovery}. Rescaling the
+expectation-and-fidelity bound of \citet[Theorem~1, Eq.~(9)]{Weber2022NISQ}
+yields the third branch of our direction-wise interference envelope, while
+prescribing the orthogonal gain refines the envelope at small parallel error
+components. Our class-infimum construction uses norm-preserving completion
+\citep{Davis1982Dilation} to retain all three operator gains, match the
+nominal amplitudes, and align the adverse interference phase, thereby
+pinpointing the exact conservatism boundary of moment-free operator
+summaries.
+
+\subsection{Moment bounds and trust-region computation}
+The quadratic trust-region problem admits primal--dual certificates
+\citep{MoreSorensen1983,Rendl1997TrustRegion,Fortin2004TrustRegion}, and
+Lanczos methods approximate its resolvent over a Krylov subspace by repeated
+operator applications \citep{Gould1999LanczosTR}. The one- and two-moment
+shifted-resolvent bounds employed here correspond to classical two-node
+Gauss--Lobatto and left Gauss--Radau quadrature rules for matrix inverse
+forms \citep{GolubMeurant1994,Bai1996LargeScale,LiSraJegelka2016}. Rather
+than proposing new quadrature formulas, we formulate these moment bounds as
+reusable, forward-error-guarded QoS certification states and quantify the
+tightness, coverage, and cold-query latency tradeoffs across moment orders.

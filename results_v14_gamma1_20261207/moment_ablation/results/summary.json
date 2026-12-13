@@ -1,0 +1,82 @@
+{
+  "seeds": [
+    8301,
+    8400
+  ],
+  "seed_count": 100,
+  "gamma": 1.0,
+  "gate": 0.3,
+  "users": 4800,
+  "candidates": 1200,
+  "common_multiplier_nodes": 384,
+  "method_results": {
+    "zero_moment": {
+      "mean_pool_best_rho": 0.28504999999999997,
+      "certified_candidates_at_gate": 64,
+      "certified_pools_at_gate": 29
+    },
+    "one_moment": {
+      "mean_pool_best_rho": 0.3761,
+      "certified_candidates_at_gate": 570,
+      "certified_pools_at_gate": 98
+    },
+    "two_moment": {
+      "mean_pool_best_rho": 0.38139999999999996,
+      "certified_candidates_at_gate": 591,
+      "certified_pools_at_gate": 98
+    },
+    "shifted_exact": {
+      "mean_pool_best_rho": 0.38415,
+      "certified_candidates_at_gate": 598,
+      "certified_pools_at_gate": 100
+    },
+    "CM_production": {
+      "mean_pool_best_rho": 0.38139999999999996,
+      "certified_candidates_at_gate": 591,
+      "certified_pools_at_gate": 98
+    },
+    "TR_Fast": {
+      "mean_pool_best_rho": 0.38415,
+      "certified_candidates_at_gate": 598,
+      "certified_pools_at_gate": 100
+    }
+  },
+  "paired_contrasts": {
+    "one_moment_minus_zero_moment": {
+      "mean_pool_best_rho": 0.09104999999999999,
+      "rho_ci95": [
+        0.08724874999999999,
+        0.09475000000000001
+      ],
+      "pool_availability_percentage_points": 69.0,
+      "availability_ci95_percentage_points": [
+        60.0,
+        78.0
+      ]
+    },
+    "two_moment_minus_one_moment": {
+      "mean_pool_best_rho": 0.005299999999999999,
+      "rho_ci95": [
+        0.004549999999999999,
+        0.006099999999999999
+      ],
+      "pool_availability_percentage_points": 0.0,
+      "availability_ci95_percentage_points": [
+        0.0,
+        0.0
+      ]
+    },
+    "shifted_exact_minus_two_moment": {
+      "mean_pool_best_rho": 0.0027500000000000003,
+      "rho_ci95": [
+        0.0021999999999999997,
+        0.0033
+      ],
+      "pool_availability_percentage_points": 2.0,
+      "availability_ci95_percentage_points": [
+        0.0,
+        5.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "seeds": [
+    8301,
+    8400
+  ],
+  "seed_count": 100,
+  "gamma": 0.5,
+  "gate": 0.3,
+  "users": 4800,
+  "candidates": 1200,
+  "common_multiplier_nodes": 384,
+  "method_results": {
+    "zero_moment": {
+      "mean_pool_best_rho": 0.3518,
+      "certified_candidates_at_gate": 782,
+      "certified_pools_at_gate": 100
+    },
+    "one_moment": {
+      "mean_pool_best_rho": 0.51215,
+      "certified_candidates_at_gate": 1128,
+      "certified_pools_at_gate": 100
+    },
+    "two_moment": {
+      "mean_pool_best_rho": 0.52915,
+      "certified_candidates_at_gate": 1135,
+      "certified_pools_at_gate": 100
+    },
+    "shifted_exact": {
+      "mean_pool_best_rho": 0.5323499999999999,
+      "certified_candidates_at_gate": 1136,
+      "certified_pools_at_gate": 100
+    },
+    "CM_production": {
+      "mean_pool_best_rho": 0.52915,
+      "certified_candidates_at_gate": 1135,
+      "certified_pools_at_gate": 100
+    },
+    "TR_Fast": {
+      "mean_pool_best_rho": 0.5323499999999999,
+      "certified_candidates_at_gate": 1136,
+      "certified_pools_at_gate": 100
+    }
+  },
+  "paired_contrasts": {
+    "one_moment_minus_zero_moment": {
+      "mean_pool_best_rho": 0.16035,
+      "rho_ci95": [
+        0.1563,
+        0.1643
+      ],
+      "pool_availability_percentage_points": 0.0,
+      "availability_ci95_percentage_points": [
+        0.0,
+        0.0
+      ]
+    },
+    "two_moment_minus_one_moment": {
+      "mean_pool_best_rho": 0.017000000000000008,
+      "rho_ci95": [
+        0.014798750000000005,
+        0.019300000000000008
+      ],
+      "pool_availability_percentage_points": 0.0,
+      "availability_ci95_percentage_points": [
+        0.0,
+        0.0
+      ]
+    },
+    "shifted_exact_minus_two_moment": {
+      "mean_pool_best_rho": 0.0032000000000000006,
+      "rho_ci95": [
+        0.00255,
+        0.003899999999999998
+      ],
+      "pool_availability_percentage_points": 0.0,
+      "availability_ci95_percentage_points": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

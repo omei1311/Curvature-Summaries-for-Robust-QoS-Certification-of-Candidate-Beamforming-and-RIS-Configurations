@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Network cohorts and separate numerical checks.}
+\label{tab:evaluation-cohorts}
+\begin{tabularx}{\textwidth}{@{}l l Y@{}}
+\toprule
+Cohort & Seeds & Role\\
+\midrule
+Primary two-cell & 8301--8400 (100) & Static tightness, configuration selection, 384-node moment ablation, five-method deadline timing, and 48-gate equal workload at $\gamma=1$ and $0.5$\\
+Confirmation two-cell & 91001--91100 (100) & Five-method deadline timing at both base targets and configuration selection at $\gamma=0.5$\\
+Scaled codebooks & 8501--8524 (24 per size) & Enlarged $(M,K,N)=(16,3,64)$ and $(32,4,128)$ networks with 24 candidates per pool at gates $(1,0.30)$ and $(2,0.20)$\\
+Channel-law sensitivity & 6101--6120 (20 per law) & Balanced Rayleigh, stronger cross-cell coupling, and spatially correlated Rician fading\\
+Static replication & 8201--8300 (100) & Two-cell static replication under the same simulator\\
+Solver and analytic checks & Archived and synthetic & Reference-radius and SDP checks, exact-rational replay, angular resolution, moment-class checks and range-cancellation regressions\\
+\bottomrule
+\end{tabularx}
+\end{table*}
